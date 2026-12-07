@@ -1,0 +1,11 @@
+SHA-256 del Parquet: f040b0787388b895d2ea10c26b976554f125bdebc0c169ecd1f3b11355654e9a
+Registro: version 1; alias produccion; run 3d46a00d2a93499ca690e92b39f984ab; umbral 0.5
+Validacion: 421900 euros; TP=3911; FP=697; FN=2825; TN=11009
+Semana: 1089 reservas, 236 marcadas, una sola version
+Mes       costo     regla   ahorro  FP    FN   TP  PSI estacional  reubic. Portugal / resto
+2017-05    159300    276200  116900   225  1143 1619   0.085  Portugal 25/568 | resto 200/2975
+2017-06    151600    243800   92200   264   988 1450   0.113  Portugal 29/590 | resto 235/2611
+2017-07    167600    198400   30800   315  1046  938   0.076  Portugal 73/578 | resto 242/2748
+2017-08    147200    181400   34200   224  1024  790   0.127  Portugal 69/718 | resto 155/2391
+Total de produccion: 625700 frente a 899800, ahorro 274100 euros (30.46%)
+Portugal: el grupo resto incluye 0 reservas sin pais informado en produccion.

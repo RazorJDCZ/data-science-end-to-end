@@ -10,13 +10,12 @@ cuando termina: hasta la fecha de llegada no se sabe quien cancelo.
 
 import logging
 
-import mlflow.sklearn
 import numpy as np
 import pandas as pd
 from mlflow import MlflowClient
 
 from hotel import COSTO_HABITACION_VACIA, OBJETIVO, costo, leer
-from puntuar_semana import ALIAS, NOMBRE, puntuar
+from puntuar_semana import cargar_produccion, puntuar
 
 logging.getLogger("mlflow").setLevel(logging.ERROR)
 
@@ -37,25 +36,30 @@ def proporciones(valores, cortes):
 def psi(referencia, actual):
     """El PSI entre dos listas de proporciones, con MINIMO en las casillas
     vacias."""
-    # TODO 11: la misma funcion de la Semana 14, Sesion 1.
-    return 0.0
+    esperado = np.maximum(np.asarray(referencia, dtype=float), MINIMO)
+    observado = np.maximum(np.asarray(actual, dtype=float), MINIMO)
+    return float(np.sum((observado - esperado) * np.log(observado / esperado)))
 
 
 def resumen_mensual(puntuadas, umbral, cortes, referencia):
     """Por mes: reservas, cancelaciones, recall, costo con el modelo, costo
     sin modelo y PSI de lead_time contra el entrenamiento. Dado."""
+    if not 0 <= umbral <= 1:
+        raise ValueError("El umbral de las predicciones debe estar entre cero y uno.")
     filas = []
     for mes, grupo in puntuadas.groupby("mes"):
         y = grupo[OBJETIVO]
         marcadas = grupo["sobrevender"]
+        cancelaciones = int(y.sum())
         filas.append({
             "mes": mes,
             "reservas": len(grupo),
-            "cancelaciones": int(y.sum()),
-            "recall": round(float((marcadas & (y == 1)).sum() / (y == 1).sum()), 3),
-            "costo_modelo": costo(y, grupo["probabilidad"], umbral),
-            "costo_sin_modelo": int(y.sum()) * COSTO_HABITACION_VACIA,
-            "psi_lead_time": round(psi(referencia, proporciones(grupo["lead_time"], cortes)), 3),
+            "cancelaciones": cancelaciones,
+            "recall": float((marcadas & (y == 1)).sum() / cancelaciones) if cancelaciones else np.nan,
+            # Se cobra la decisión emitida. La probabilidad en el CSV ya está redondeada.
+            "costo_modelo": costo(y, marcadas, 0.5),
+            "costo_sin_modelo": cancelaciones * COSTO_HABITACION_VACIA,
+            "psi_lead_time": psi(referencia, proporciones(grupo["lead_time"], cortes)),
         })
     return pd.DataFrame(filas)
 
@@ -66,9 +70,10 @@ def con_decision(resumen, recall_validacion):
     lead_time pasa UMBRAL_PSI o el recall baja de CAIDA_RECALL veces el de
     validacion; si no, "mantener"."""
     resumen = resumen.copy()
-    # Dos condiciones booleanas y dos np.where anidados, en orden de
-    # prioridad, como en la Semana 15, Sesion 1.
-    resumen["decision"] = "mantener"
+    retirar = resumen["costo_modelo"] >= resumen["costo_sin_modelo"]
+    ajustar = ((resumen["psi_lead_time"] > UMBRAL_PSI)
+               | (resumen["recall"] < CAIDA_RECALL * recall_validacion))
+    resumen["decision"] = np.where(retirar, "retirar", np.where(ajustar, "ajustar", "mantener"))
     return resumen
 
 
@@ -81,19 +86,27 @@ def reubicados_por_grupo(puntuadas):
     menos MINIMO_GRUPO reservas y la tasa de Portugal es mas de VECES_GRUPO
     veces la del resto."""
     llegaron = puntuadas[puntuadas[OBJETIVO] == 0]
-    # Agrupa por mes y grupo, con unstack() deja un grupo por columna, y
-    # nombra las columnas como dice el docstring (tabla.columns se puede
-    # reemplazar por una lista). Despues, la columna revisar.
-    tabla = pd.DataFrame({"mes": sorted(llegaron["mes"].unique())})
-    return tabla
+    grupos = ["Portugal", "resto"]
+    meses = sorted(puntuadas["mes"].unique())
+    calculo = llegaron.groupby(["mes", "grupo"])["sobrevender"].agg(["size", "mean"])
+    cantidades = calculo["size"].unstack().reindex(index=meses, columns=grupos).fillna(0).astype(int)
+    tasas = calculo["mean"].unstack().reindex(index=meses, columns=grupos)
+    revisar = ((cantidades >= MINIMO_GRUPO).all(axis=1)
+               & (tasas["Portugal"] > VECES_GRUPO * tasas["resto"]))
+    return pd.DataFrame({
+        "mes": meses,
+        "reservas_Portugal": cantidades["Portugal"].to_numpy(),
+        "reservas_resto": cantidades["resto"].to_numpy(),
+        "tasa_Portugal": tasas["Portugal"].round(3).to_numpy(),
+        "tasa_resto": tasas["resto"].round(3).to_numpy(),
+        "revisar": revisar.to_numpy(),
+    })
 
 
 if __name__ == "__main__":
     cliente = MlflowClient()
-    version = cliente.get_model_version_by_alias(NOMBRE, ALIAS)
-    umbral = float(version.tags["umbral"])
+    version, umbral, modelo = cargar_produccion(cliente)
     recall_validacion = cliente.get_run(version.run_id).data.metrics["recall"]
-    modelo = mlflow.sklearn.load_model(f"models:/{NOMBRE}@{ALIAS}")
 
     entrenamiento = leer("entrenamiento")
     cortes = np.quantile(entrenamiento["lead_time"], np.linspace(0.1, 0.9, 9))
@@ -107,6 +120,7 @@ if __name__ == "__main__":
     puntuadas["grupo"] = np.where(produccion["country"] == "PRT", "Portugal", "resto")
 
     resumen = con_decision(resumen_mensual(puntuadas, umbral, cortes, referencia), recall_validacion)
+    resumen = resumen.round({"recall": 3, "psi_lead_time": 3})
     resumen.to_csv("monitoreo.csv", index=False)
     grupos = reubicados_por_grupo(puntuadas)
     grupos.to_csv("reubicados.csv", index=False)

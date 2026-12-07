@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Universidad\Data_Science\Data_science_end_to_end\laboratorios\semana-15-sesion-02\.venv\Scripts\python.exe
+rootdir: C:\Universidad\Data_Science\Data_science_end_to_end\laboratorios\semana-15-sesion-02\starter
+collecting ... collected 3 items
+
+test_puntuar_semana.py::test_columnas_de_salida PASSED                   [ 33%]
+test_puntuar_semana.py::test_una_fila_por_reserva_en_orden PASSED        [ 66%]
+test_puntuar_semana.py::test_sobrevender_sigue_al_umbral PASSED          [100%]
+
+============================== 3 passed in 1.90s ==============================

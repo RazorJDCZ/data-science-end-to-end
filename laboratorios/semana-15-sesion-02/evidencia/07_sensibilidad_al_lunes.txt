@@ -1,0 +1,23 @@
+Semana de ejemplo: 384 cancelaciones anteriores al lunes; 179 de las 236 marcadas.
+Versión 1 del laboratorio, tras excluir solo las cancelaciones previas.
+Mes        reservas   costo_modelo   costo_regla   ahorro
+2017-05        3703          57900         16000   -41900
+2017-06        3332          64200         13100   -51100
+2017-07        3430          72500         10400   -62100
+2017-08        3216          54500         10700   -43800
+Total: 249100 frente a 50200 euros, diferencia a favor -198900.
+Misma versión, solo reservas ingresadas antes del lunes y aún vigentes.
+Mes        reservas   costo_modelo   costo_regla   ahorro
+2017-05        3278          55300         13300   -42000
+2017-06        2944          60100          9000   -51100
+2017-07        3133          69200          7000   -62200
+2017-08        2826          50500          6700   -43800
+Total: 235100 frente a 36000 euros, diferencia a favor -199100.
+Validación de reservas vigentes: bosque, umbral 0.95, costo 40000 vs 40000 euros. Run: 279aed2c34874dcab26d62f1b946cc22
+Modelo entrenado y validado solo con reservas vigentes. Evaluación diagnóstica.
+Mes        reservas   costo_modelo   costo_regla   ahorro
+2017-05        3278          13300         13300        0
+2017-06        2944           9000          9000        0
+2017-07        3133           7000          7000        0
+2017-08        2826           6700          6700        0
+Total: 36000 frente a 36000 euros, diferencia a favor 0.

@@ -1,0 +1,4 @@
+Entrenamiento: 78589 reservas. Validacion: 18442 reservas.
+ linea-base: umbral 0.55, costo 441200 euros, recall 0.5059, precision 0.8628, PR-AUC 0.8382, Brier 0.1351. Run: ee64c821e4e04740b2e834e6eca9b9e5
+     bosque: umbral 0.45, costo 419200 euros, recall 0.6116, precision 0.8394, PR-AUC 0.8616, Brier 0.1249. Run: 770c7b0dce2e489c822e4c02c500b559
+ sin modelo: 673600 euros (no se sobrevende ninguna habitacion)

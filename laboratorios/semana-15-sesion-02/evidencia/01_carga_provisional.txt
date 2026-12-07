@@ -1,0 +1,7 @@
+hotel.duckdb: 119208 reservas
+ reservas
+   119208
+      periodo  reservas primera_llegada ultima_llegada  reservas_desde_enero_2017
+entrenamiento     77615      2015-07-01     2017-04-30                      14760
+   validacion     19416      2015-07-01     2017-04-30                       3682
+   produccion     22177      2017-05-01     2017-08-31                      22177

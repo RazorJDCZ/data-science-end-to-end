@@ -67,7 +67,20 @@ def test_una_fila_por_reserva_en_orden():
 
 
 def test_sobrevender_sigue_al_umbral():
-    # TODO 10: el modelo de prueba da 0.333 a todas. Comprueba que con
-    # umbral 0.3 se sobrevenden las tres reservas, y con umbral 0.4 ninguna.
-    bajo = puntuar(modelo_de_prueba(), reservas_de_prueba(), 0.3, "3")
-    alto = puntuar(modelo_de_prueba(), reservas_de_prueba(), 0.4, "3")
+    modelo, reservas = modelo_de_prueba(), reservas_de_prueba()
+    bajo = puntuar(modelo, reservas, 0.3, "3")
+    alto = puntuar(modelo, reservas, 0.4, "3")
+    assert bajo["sobrevender"].tolist() == [True, True, True]
+    assert alto["sobrevender"].tolist() == [False, False, False]
+
+
+def test_decidir_antes_de_redondear_la_probabilidad():
+    salida = puntuar(modelo_de_prueba(), reservas_de_prueba(), 0.3332, "3")
+    assert salida["probabilidad"].tolist() == [0.333] * 3
+    assert salida["sobrevender"].all()
+
+
+def test_semana_vacia_devuelve_el_mismo_contrato():
+    salida = puntuar(None, reservas_de_prueba().iloc[:0], 0.5, "3")
+    assert salida.empty
+    assert list(salida.columns) == ["id_reserva", "arrival_date", "probabilidad", "sobrevender", "version_modelo"]
