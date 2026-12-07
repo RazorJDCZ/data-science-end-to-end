@@ -1,0 +1,26 @@
+Etapa 1: OK
+Etapa 2: OK
+Etapa 3: OK
+Etapa 4: OK
+Etapa 5: OK
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.3.3, pluggy-1.7.0 -- C:\Universidad\Data_Science\Data_science_end_to_end\laboratorios\semana-15-sesion-02\.venv\Scripts\python.exe
+rootdir: C:\Universidad\Data_Science\Data_science_end_to_end\laboratorios\semana-15-sesion-02\starter
+collecting ... collected 14 items
+
+test_monitorear.py::test_costo_usa_la_decision_emitida_aunque_se_redondee_el_score PASSED [  7%]
+test_monitorear.py::test_mes_sin_llegadas_para_un_grupo_conserva_denominadores PASSED [ 14%]
+test_monitorear.py::test_cohorte_del_lunes_excluye_altas_y_cancelaciones_ya_conocidas PASSED [ 21%]
+test_puntuar_semana.py::test_columnas_de_salida PASSED                   [ 28%]
+test_puntuar_semana.py::test_una_fila_por_reserva_en_orden PASSED        [ 35%]
+test_puntuar_semana.py::test_sobrevender_sigue_al_umbral PASSED          [ 42%]
+test_puntuar_semana.py::test_decidir_antes_de_redondear_la_probabilidad PASSED [ 50%]
+test_puntuar_semana.py::test_semana_vacia_devuelve_el_mismo_contrato PASSED [ 57%]
+test_sombra.py::test_persistencia_idempotente_y_captura_sin_orden_de_venta PASSED [ 64%]
+test_sombra.py::test_rechaza_altas_posteriores_y_cobertura_parcial PASSED [ 71%]
+test_sombra.py::test_csv_rechaza_columnas_de_resultado_en_la_captura PASSED [ 78%]
+test_sombra.py::test_el_cierre_exige_madurez_y_la_cohorte_completa PASSED [ 85%]
+test_sombra.py::test_el_origen_no_cambia_las_entradas_y_empate_prefiere_la_regla PASSED [ 92%]
+test_sombra.py::test_cli_captura_y_cierra_la_misma_semana PASSED         [100%]
+
+============================= 14 passed in 2.02s ==============================

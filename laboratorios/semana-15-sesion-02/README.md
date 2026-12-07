@@ -266,3 +266,7 @@ En validación, los dos modelos de reservas vigentes eligieron el umbral **0,95*
 **Mi autoevaluación es 9,5/10.** El comprobador del profesor da `OK` en las cinco etapas y las ocho pruebas pasan. Las respuestas están respaldadas por las corridas y los CSV. Volví a calcular los costos desde las decisiones por reserva y comprobé el rango de fechas, la identidad de la versión y los denominadores por grupo. [Ejecución de la entrega](evidencia/04_ejecucion_final.txt) · [Revisión cruzada](evidencia/06_revision_cruzada.txt).
 
 La principal mejora para un uso real sería capturar cada lunes las reservas **vigentes**, sus datos y el inventario, y repetir una evaluación prospectiva por hotel. La prueba adicional reconstruye parte de la disponibilidad con fechas, pero faltan esas capturas y los costos reales de reubicación. Por eso el resultado respalda mantener la política actual mientras se recopila evidencia.
+
+### Mejora posterior
+
+Implementé el [modelo semanal calibrado y el registro para evaluar en paralelo](REVISION_LUNES.md). La regresión redujo el error de probabilidad en la prueba histórica y el umbral económico siguió indicando mantener la política actual. Forzar un cupo concentró las reubicaciones simuladas en el grupo de Portugal incluso con el origen fuera de las entradas. Las cinco etapas originales siguen en **OK** y pasaron las **14 pruebas** de la entrega y del nuevo flujo. [Verificación final](evidencia/10_revision_mejoras.txt)

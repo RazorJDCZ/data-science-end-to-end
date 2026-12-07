@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "modelo": {
+    "nombre": "logistica_plazo_calibrada",
+    "ampliado": false,
+    "media": [
+      3.9532856499547546,
+      -0.1868621846935232,
+      -0.15593160709492512,
+      0.3673896186291327
+    ],
+    "escala": [
+      1.1696379267811716,
+      0.7287176213655827,
+      0.6401081831625814,
+      0.4820938567879158
+    ],
+    "coeficientes": [
+      -0.24297834906172003,
+      0.09511509953006331,
+      0.1336168782652991,
+      -0.3142942651216482
+    ],
+    "intercepto": -3.340530707104339
+  },
+  "informe": {
+    "origen": "replay_historico",
+    "sha256_parquet": "f040b0787388b895d2ea10c26b976554f125bdebc0c169ecd1f3b11355654e9a",
+    "modo": "sombra",
+    "umbral": 0.6666666666666666,
+    "particiones": {
+      "train": {
+        "reservas": 42557,
+        "semanas": 77,
+        "primera_semana": "2015-07-06",
+        "ultima_semana": "2016-12-19"
+      },
+      "calibracion": {
+        "reservas": 4347,
+        "semanas": 9,
+        "primera_semana": "2017-01-02",
+        "ultima_semana": "2017-02-27"
+      },
+      "validacion": {
+        "reservas": 5395,
+        "semanas": 8,
+        "primera_semana": "2017-03-06",
+        "ultima_semana": "2017-04-24"
+      },
+      "test": {
+        "reservas": 11827,
+        "semanas": 17,
+        "primera_semana": "2017-05-01",
+        "ultima_semana": "2017-08-21"
+      }
+    },
+    "seleccion": "logistica_plazo_calibrada",
+    "ganador_en_prueba": {
+      "reservas": 11827,
+      "cancelaciones": 352,
+      "llegadas": 11475,
+      "marcas": 0,
+      "reubicaciones": 0,
+      "tasa_reubicacion": 0.0,
+      "costo": 35200,
+      "costo_regla": 35200,
+      "prevalencia": 0.02976240804937854,
+      "probabilidad_media": 0.03203269915616926,
+      "brier": 0.02886967492502726,
+      "pr_auc": 0.0378898441418216
+    },
+    "constante_en_prueba": {
+      "reservas": 11827,
+      "cancelaciones": 352,
+      "llegadas": 11475,
+      "marcas": 0,
+      "reubicaciones": 0,
+      "tasa_reubicacion": 0.0,
+      "costo": 35200,
+      "costo_regla": 35200,
+      "prevalencia": 0.02976240804937854,
+      "probabilidad_media": 0.051577883779401756,
+      "brier": 0.029352522097808056,
+      "pr_auc": 0.02976240804937854
+    },
+    "tasa_reciente_en_prueba": {
+      "reservas": 11827,
+      "cancelaciones": 352,
+      "llegadas": 11475,
+      "marcas": 0,
+      "reubicaciones": 0,
+      "tasa_reubicacion": 0.0,
+      "costo": 35200,
+      "costo_regla": 35200,
+      "prevalencia": 0.02976240804937854,
+      "probabilidad_media": 0.05268000920174832,
+      "brier": 0.02940182355905994,
+      "pr_auc": 0.02976240804937854
+    },
+    "intervalo_mejora_brier_vs_tasa_reciente": [
+      0.00030930694067644144,
+      0.0007583173918353504
+    ],
+    "maximo_score_prueba": 0.08641971120060522,
+    "intervalo_ahorro_semanal_eur": [
+      0.0,
+      0.0
+    ],
+    "decision": "mantener_no_sobrevender",
+    "cupo_diagnostico_con_score": {
+      "reservas": 11827,
+      "cancelaciones": 352,
+      "llegadas": 11475,
+      "marcas": 574,
+      "reubicaciones": 551,
+      "tasa_reubicacion": 0.048017429193899785,
+      "costo": 143100,
+      "costo_regla": 35200
+    },
+    "cupo_diagnostico_sin_score": {
+      "reservas": 11827,
+      "cancelaciones": 352,
+      "llegadas": 11475,
+      "marcas": 574,
+      "reubicaciones": 561,
+      "tasa_reubicacion": 0.04888888888888889,
+      "costo": 146100,
+      "costo_regla": 35200
+    }
+  }
+}
