@@ -42,7 +42,7 @@ Esperaba 8 filas. `duplicated().sum()` cuenta las 2 repetidas completas y `drop_
 
 **Respuesta 2 (TODO 2 y 3):** `isna()` va a contar 1 temperatura faltante. ¿Cuántas esperas después de convertir `temperatura` a número con `errors="coerce"`, y de dónde sale la diferencia?
 
-Hay 2 faltantes después. Uno ya estaba vacío y el otro venía escrito como un marcador de texto, que se convierte a NaN.
+Hay 2 faltantes después. La temperatura de S5 estaba vacía y la de S3 venía como `N/D`, que se convierte a NaN.
 
 **Respuesta 3 (TODO 4):** sin el TODO 4, el notebook convierte las fechas con `pd.to_datetime` sin indicar formato. ¿Qué fecha le asignó a S3 (`01/02/2026`) y a S8 (`03/02/2026`)? ¿Apareció algún error?
 
@@ -72,11 +72,11 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_pedidos.ipynb`](./starter/ejerc
 
 **Respuesta 1:** la columna `monto` usa dos marcadores distintos para un dato que no existe. ¿Cuáles son, y cuántos de ellos contó `isna()` antes de convertir?
 
-Un campo vacío y un marcador de texto. Solo el vacío queda inicialmente con `isna()`. Después de convertir a número se detectan los dos.
+Los dos marcadores son `sin dato` en P03 y `-` en P06. Antes de convertir, `isna()` detectó cero faltantes en `monto`. Después de convertir a número detectó los dos.
 
 **Respuesta 2:** después de quitar los duplicados, el TODO 5 encuentra un `pedido_id` que todavía aparece dos veces. ¿Por qué `duplicated()` no lo marcó? ¿Qué necesitarías saber del negocio para decidir cuál de las dos filas conservar?
 
-El identificador se repite con una diferencia en otra columna. Buscaría la última actualización válida, su fuente o si representan dos líneas del mismo pedido.
+`P07` aparece con montos de 18,40 y 19,40. Las filas completas son distintas, por lo que `duplicated()` no las marca. Verificaría la factura o una marca de última actualización antes de elegir una.
 
 **Si terminas antes:** `cantidad` también tiene faltantes, pero `dtypes` la muestra como `float64` aunque todas sus cantidades son enteras. ¿Por qué?
 
