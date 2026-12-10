@@ -1,0 +1,9 @@
+2026-10-03T22:51:04.0412050Z [INFO] [Date: 2026-10-03T22:51:04.038623Z] [Thread: MainThread] [Type: FoundStats] Found 4 models, 33 data tests, 2 seeds, 1 source, 476 macros 
+2026-10-03T22:51:09.8811650Z [INFO] [Date: 2026-10-03T22:51:09.877981Z] [Thread: MainThread] [Type: FinishedRunningStats] Finished running 1 source in 0 hours 0 minutes and 5.83 seconds (5.83s). 
+2026-10-03T22:51:09.9169560Z [INFO] [Date: 2026-10-03T22:51:09.915351Z] [Thread: MainThread] [Type: FreshnessCheckComplete] Done. 
+2026-10-03T22:51:12.8475580Z [INFO] [Date: 2026-10-03T22:51:12.845342Z] [Thread: MainThread] [Type: FoundStats] Found 4 models, 33 data tests, 2 seeds, 1 source, 476 macros 
+2026-10-03T22:51:38.5983550Z [INFO] [Date: 2026-10-03T22:51:38.596329Z] [Thread: MainThread] [Type: FinishedRunningStats] Finished running 2 seeds, 4 table models, 33 data tests in 0 hours 0 minutes and 25.74 seconds (25.74s). 
+2026-10-03T22:51:38.6423590Z [INFO] [Date: 2026-10-03T22:51:38.640535Z] [Thread: MainThread] [Type: EndOfRunSummary] [32mCompleted successfully[0m 
+2026-10-03T22:51:38.6434660Z [INFO] [Date: 2026-10-03T22:51:38.641643Z] [Thread: MainThread] [Type: StatsLine] Done. PASS=39 WARN=0 ERROR=0 SKIP=0 TOTAL=39 
+2026-10-03T22:51:39.9364320Z [INFO] dbt manifest found at /tmp/kestra-wd/tmp/3LRTTFg1jP5vUB1klihWGa/dbt/target/manifest.json
+2026-10-03T22:51:39.9728240Z [INFO] Manifest parse done. uri=kestra:///ecu911/dbt-build/executions/4jLWUZJchFlipoZ39hwR83/tasks/dbt-build/2AMfpHLC6gK4STwKIxVd6t/manifest.json, metadata=10, nodes=39

@@ -1,0 +1,13 @@
+name: ecu911_laboratorio
+version: '1.0'
+config-version: 2
+profile: ecu911_laboratorio
+model-paths: ["models"]
+models:
+  ecu911_laboratorio:
+    staging:
+      +materialized: view
+    intermedia:
+      +materialized: view
+    marts:
+      +materialized: table

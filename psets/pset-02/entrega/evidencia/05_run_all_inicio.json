@@ -1,0 +1,13 @@
+{
+  "id": "4eV67xof6AFEL26HX40ZcS",
+  "namespace": "ecu911",
+  "flowId": "run_all",
+  "inputs": {
+    "desde": "2026-08",
+    "hasta": "2026-08",
+    "setup": false
+  },
+  "state": "CREATED",
+  "startDate": "2026-10-03T22:33:34.989730850Z",
+  "url": "http://localhost:8080/ui/main/executions/ecu911/run_all/4eV67xof6AFEL26HX40ZcS"
+}

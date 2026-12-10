@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 7, Sesión 2: Repaso Medio Semestre
 
 > Objetivo de la sesión: consolidar los conceptos de formulación de problemas e infraestructura de datos mediante preguntas dirigidas por ustedes mismos, y relacionar el concepto de contrato de datos con el pipeline de su propio proyecto.
@@ -16,51 +18,51 @@ Si una categoría ya te quedó completamente clara, escribe "sin pregunta" y seg
 
 **Formulación de problemas (Semanas 1-2):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Cómo decido el umbral cuando cuesta más perder un pico que abrir una revisión innecesaria?
 
 **Contenedores e infraestructura como código (Semana 3):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Qué parte del entorno está fijada por la etiqueta de la imagen y cuál por su digest?
 
 **Orquestación y calidad de datos (Semana 4):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Cómo separo un cero de emergencias de una falta de cobertura de ingesta?
 
 **Warehouse y modelado analítico (Semana 5):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Cómo detecto cuánto volumen se pierde por una clave de catálogo que faltó en un join?
 
 **Procesamiento batch y streaming (Semana 6):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Cuándo conviene que los agregados de Spark se escriban en varias particiones?
 
 **Integración de principio a fin (Semana 7, Sesión 1):**
 
-_(tu pregunta, o "sin pregunta")_
+¿Cómo recupero una etapa con error y verifico que el segundo intento no duplique filas?
 
 ## Durante el turno de preguntas
 
 Espacio para anotar, de las preguntas de tus compañeros, la que más te sirvió a ti también (la que resolvió algo que no habías anotado como tu propia pregunta):
 
-_(tu respuesta)_
+Repaso individual. La pregunta que más conectó las etapas fue la de distinguir ausencia de eventos de ausencia de datos. Comprobar cobertura antes de calcular agregados ayuda en las dos situaciones.
 
 ## Discusión complementaria, contrato de datos
 
 **Antes de la discusión, a partir de la lectura:** según el artículo de IBM, ¿qué distingue a un contrato de datos de la documentación tradicional de un esquema?
 
-_(tu respuesta)_
+Un contrato fija responsabilidades, significado, formato, frecuencia y cómo se comunican cambios. Un esquema describe campos y tipos, que son solo una parte de ese acuerdo.
 
 **Pregunta de la discusión:** ¿qué garantiza un contrato de datos entre el equipo que produce y el equipo que consume un pipeline, que una prueba de dbt corriendo en silencio no garantiza por sí sola?
 
-_(tu respuesta, antes de la discusión en clase)_
+Garantiza un acuerdo explícito entre equipos sobre lo que se entrega y cómo se responde si cambia. La prueba ejecuta una condición puntual, que el contrato ayuda a definir e interpretar.
 
 **Después de la discusión, ¿qué agregarías o cambiarías de tu respuesta?**
 
-_(tu respuesta)_
+Agregaría una persona responsable, una regla de vigencia del lote y un proceso para avisar cambios antes de modificar la fuente.
 
 **Aplicado a tu propio proyecto:** de las pruebas `unique`/`not_null` que ya escribiste en el `schema.yml` de dbt (Semana 5, Sesión 2), elige una columna de tu warehouse cuyo significado exacto no queda claro solo con el nombre de la columna (¿una fecha en qué huso horario? ¿un monto con o sin impuesto?). Escribe, en una frase, la aclaración que le harías a alguien que fuera a consumir esa tabla sin haber visto tu código.
 
-_(tu respuesta)_
+`fecha` identifica el día civil de Ecuador continental para el conteo agregado. La publicación queda marcada como incompleta si falta cobertura, aunque el formato de la fecha sea válido.
 
 ## Antes de la próxima sesión
 

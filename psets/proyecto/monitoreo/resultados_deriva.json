@@ -1,0 +1,183 @@
+{
+  "evaluacion_80_20": {
+    "n": 8064,
+    "inicio_prueba": "2026-08-23",
+    "fin_prueba": "2026-09-27",
+    "mediana_entrenamiento": 8.0,
+    "bosque": {
+      "mae": 5.161085600503452,
+      "costo": 7.901668108039942,
+      "faltantes_medios": 2.740582507536491,
+      "fraccion_subestimadas": 0.4723462301587302
+    },
+    "linea_base_mediana": {
+      "mae": 37.28224206349206,
+      "costo": 72.30022321428571,
+      "faltantes_medios": 35.01798115079365,
+      "fraccion_subestimadas": 0.4779265873015873
+    },
+    "regla_semana_anterior": {
+      "mae": 6.110491071428571,
+      "costo": 9.213789682539682,
+      "faltantes_medios": 3.103298611111111,
+      "fraccion_subestimadas": 0.4443204365079365
+    },
+    "proporcion_dentro_de_5": 0.7704613095238095
+  },
+  "evaluacion_semanas_completas": {
+    "n": 6272,
+    "inicio_prueba": "2026-08-31",
+    "fin_prueba": "2026-09-27",
+    "mediana_entrenamiento": 8.0,
+    "bosque": {
+      "mae": 5.225328921772873,
+      "costo": 8.024148413766596,
+      "faltantes_medios": 2.7988194919937217,
+      "fraccion_subestimadas": 0.47496811224489793
+    },
+    "linea_base_mediana": {
+      "mae": 37.65625,
+      "costo": 73.05963010204081,
+      "faltantes_medios": 35.40338010204081,
+      "fraccion_subestimadas": 0.47847576530612246
+    },
+    "regla_semana_anterior": {
+      "mae": 6.091517857142857,
+      "costo": 9.18781887755102,
+      "faltantes_medios": 3.096301020408163,
+      "fraccion_subestimadas": 0.444515306122449
+    },
+    "proporcion_dentro_de_5": 0.7724808673469388
+  },
+  "corte_alta_carga": 21.98611111111111,
+  "calibracion": [
+    {
+      "escenario": "2026-08-31",
+      "n": 1568,
+      "psi": {
+        "n_emergencias": 0.003079145706422428,
+        "media_prev_7d": 0.007610475103962051
+      },
+      "mae": 4.882387065958253,
+      "costo": 7.742418610916927,
+      "faltantes_medios": 2.860031544958675,
+      "fraccion_subestimadas": 0.49107142857142855,
+      "alerta": false
+    },
+    {
+      "escenario": "2026-09-07",
+      "n": 1568,
+      "psi": {
+        "n_emergencias": 0.005433444872856883,
+        "media_prev_7d": 0.0068430092482115075
+      },
+      "mae": 5.261950503998288,
+      "costo": 8.337832241201193,
+      "faltantes_medios": 3.0758817372029044,
+      "fraccion_subestimadas": 0.4789540816326531,
+      "alerta": false
+    }
+  ],
+  "verificacion_normal": [
+    {
+      "escenario": "2026-09-14",
+      "n": 1568,
+      "psi": {
+        "n_emergencias": 0.009923559566000653,
+        "media_prev_7d": 0.012918803472462255
+      },
+      "mae": 5.342766531466483,
+      "costo": 8.319616960497502,
+      "faltantes_medios": 2.976850429031018,
+      "fraccion_subestimadas": 0.492984693877551,
+      "alerta": false
+    },
+    {
+      "escenario": "2026-09-21",
+      "n": 1568,
+      "psi": {
+        "n_emergencias": 0.008654223186161466,
+        "media_prev_7d": 0.01149595051714981
+      },
+      "mae": 5.41421158566847,
+      "costo": 7.6967258424507605,
+      "faltantes_medios": 2.28251425678229,
+      "fraccion_subestimadas": 0.43686224489795916,
+      "alerta": false
+    }
+  ],
+  "deriva_datos": {
+    "escenario": "Composición: cantones de alta carga ×4",
+    "n": 1568,
+    "psi": {
+      "n_emergencias": 0.3878952226651784,
+      "media_prev_7d": 0.41475493159535864
+    },
+    "mae": 9.323097743465823,
+    "costo": 13.221730025231354,
+    "faltantes_medios": 3.8986322817655306,
+    "fraccion_subestimadas": 0.4406887755102041,
+    "alerta": true
+  },
+  "deriva_conceptual": {
+    "escenario": "Conceptual: +50 % en conteos futuros de alta carga",
+    "n": 1568,
+    "psi": {
+      "n_emergencias": 0.008654223186161466,
+      "media_prev_7d": 0.01149595051714981
+    },
+    "mae": 18.73137278711811,
+    "costo": 36.47093703238033,
+    "faltantes_medios": 17.739564245262212,
+    "fraccion_subestimadas": 0.5676020408163265,
+    "alerta": false
+  },
+  "grupos_prueba": {
+    "alta_carga": {
+      "n": 1568,
+      "mae": 14.081615515407863,
+      "costo": 21.853793015769025,
+      "faltantes_medios": 7.772177500361155,
+      "fraccion_subestimadas": 0.5267857142857143
+    },
+    "otros": {
+      "n": 4704,
+      "mae": 2.2732333905612094,
+      "costo": 3.4142668797657865,
+      "faltantes_medios": 1.1410334892045766,
+      "fraccion_subestimadas": 0.45769557823129253
+    }
+  },
+  "grupos_ultima_semana": {
+    "alta_carga": {
+      "n": 392,
+      "mae": 14.766356425114068,
+      "costo": 20.793005072394866,
+      "faltantes_medios": 6.026648647280794,
+      "fraccion_subestimadas": 0.44642857142857145
+    },
+    "otros": {
+      "n": 1176,
+      "mae": 2.296829972519936,
+      "costo": 3.331299432469391,
+      "faltantes_medios": 1.0344694599494548,
+      "fraccion_subestimadas": 0.4336734693877551
+    }
+  },
+  "grupos_conceptual": {
+    "alta_carga": {
+      "n": 392,
+      "mae": 68.03500123091266,
+      "costo": 135.88984983211316,
+      "faltantes_medios": 67.8548486012005,
+      "fraccion_subestimadas": 0.9693877551020408
+    },
+    "otros": {
+      "n": 1176,
+      "mae": 2.296829972519936,
+      "costo": 3.331299432469391,
+      "faltantes_medios": 1.0344694599494548,
+      "fraccion_subestimadas": 0.4336734693877551
+    }
+  }
+}

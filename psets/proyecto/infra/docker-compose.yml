@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ecu911
+      POSTGRES_DB: ecu911
+      POSTGRES_PASSWORD: ${ECU911_LAB_PASSWORD:-solo-demo-local}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecu911 -d ecu911"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  ingesta:
+    image: curso-ecu911-ingesta:local
+    build: ..
+    command: ["python", "ingesta/ingestar.py", "--entrada", "/entrada/obt_emergencias_muestra_6_meses.csv", "--postgres"]
+    environment:
+      PG_HOST: postgres
+      POSTGRES_USER: ecu911
+      POSTGRES_DB: ecu911
+      POSTGRES_PASSWORD: ${ECU911_LAB_PASSWORD:-solo-demo-local}
+    volumes:
+      - ../../../laboratorios/data:/entrada:ro
+      - ../data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  postgres:

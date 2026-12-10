@@ -19,6 +19,7 @@ from modelado.pipeline_proyecto import (
     YA_LISTAS,
     preparar_prediccion,
 )
+from monitoreo.deriva import RUTA_REFERENCIA, MonitorDeDeriva
 
 
 RUTA_MODELO = Path(os.environ.get(
@@ -48,6 +49,10 @@ RUN_ID = (
     RUTA_RUN_ID.read_text(encoding="utf-8").strip()
     if RUTA_RUN_ID.exists()
     else os.environ.get("MLFLOW_RUN_ID", "sin-exportar")
+)
+monitor_deriva = MonitorDeDeriva.cargar(
+    Path(os.environ.get("RUTA_REFERENCIA_DERIVA", RUTA_REFERENCIA)),
+    VERSION_MODELO,
 )
 
 
@@ -130,6 +135,16 @@ def ver_metricas():
     return metricas.resumen()
 
 
+@app.get("/deriva")
+def ver_deriva():
+    if monitor_deriva is None:
+        return {
+            "estado": "referencia_no_disponible", "psi": {}, "alerta": None,
+            "version_modelo": VERSION_MODELO,
+        }
+    return {**monitor_deriva.estado(), "version_modelo": VERSION_MODELO}
+
+
 @app.post("/predecir_emergencias")
 def predecir_emergencias(entrada: EntradaEmergencias):
     if modelo is None:
@@ -152,6 +167,8 @@ def predecir_emergencias(entrada: EntradaEmergencias):
     RUTA_REGISTRO.parent.mkdir(parents=True, exist_ok=True)
     with RUTA_REGISTRO.open("a", encoding="utf-8") as archivo:
         archivo.write(json.dumps(registro, ensure_ascii=False) + "\n")
+    if monitor_deriva is not None:
+        monitor_deriva.registrar(registro)
 
     return {
         "id_prediccion": id_prediccion,

@@ -1,0 +1,88 @@
+{
+  "database": "PSET2_FINAL_DB",
+  "run_all": {
+    "id": "6083GP5JMK8sYRRSQfha2i",
+    "state": "SUCCESS",
+    "duration": "PT3M6.503576S",
+    "tasks": [
+      {
+        "taskId": "rango",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "fail_si_rango_invalido",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "log_plan",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "si_setup",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "each_month",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "ingest_month",
+        "state": "SUCCESS",
+        "attempts": 1
+      },
+      {
+        "taskId": "transform",
+        "state": "SUCCESS",
+        "attempts": 1
+      }
+    ]
+  },
+  "ingest_month": {
+    "id": "1r6SiiithuoshGJk1CR8O6",
+    "state": "SUCCESS",
+    "duration": "PT16.57279S",
+    "download_bytes": 34634632,
+    "bronze": {
+      "FILAS": 280867,
+      "FECHA_MAX_TEXTO": "9/8/2026",
+      "FECHA_MIN_TEXTO": "1/8/2026"
+    }
+  },
+  "dbt_build": {
+    "id": "6HvHw5ufUnYWD5Ga9gjZdE",
+    "state": "SUCCESS",
+    "duration": "PT26.753413S",
+    "exitCode": 0,
+    "nodes": 39,
+    "models": 4,
+    "tests": 33,
+    "seeds": 2,
+    "failed": 0
+  },
+  "spark_obt": {
+    "id": "1hrcwvycCMgU63C45dwwo",
+    "state": "SUCCESS",
+    "duration": "PT2M18.978495S",
+    "exitCode": 0
+  },
+  "transform": {
+    "id": "3Dz1mpdmZeQcLJu5ZN3D68",
+    "state": "SUCCESS",
+    "duration": "PT2M48.938244S",
+    "reconciliacion": {
+      "OBT_FILAS": 6944,
+      "GOLD_FILAS": 6944,
+      "BRONZE_FILAS": 280867,
+      "SILVER_FILAS": 280867,
+      "SILVER_VALIDAS": 280835,
+      "OBT_EMERGENCIAS": 280835,
+      "GOLD_EMERGENCIAS": 280835,
+      "OBT_ULTIMA_FECHA": "2026-08-31"
+    }
+  }
+}

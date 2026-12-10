@@ -1,0 +1,17 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+data/
+runtime/
+mlruns/
+mlartifacts/
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+*.pyc
+.DS_Store
+
+# Modelos pequeños que son fixtures publicadas de las pruebas del equipo.
+!tests/fixtures/**/model.pkl

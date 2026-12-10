@@ -1,0 +1,7 @@
+NAME                   IMAGE                                                COMMAND                  SERVICE        CREATED          STATUS                      PORTS
+pset2-dbt-1            ecu911-dbt:1.9.0                                     "dbt --version"          dbt            47 seconds ago   Exited (0) 41 seconds ago   
+pset2-kestra-1         kestra/kestra:v1.3.40                                "docker-entrypoint.s…"   kestra         46 seconds ago   Up 34 seconds               0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+pset2-kestra-init-1    curlimages/curl:8.22.0                               "sh /kestra/deploy_f…"   kestra-init    46 seconds ago   Exited (0) 22 seconds ago   
+pset2-postgres-1       postgres:16                                          "docker-entrypoint.s…"   postgres       47 seconds ago   Up 45 seconds (healthy)     5432/tcp
+pset2-spark-master-1   apache/spark:3.5.9-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-master   47 seconds ago   Up 45 seconds               0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+pset2-spark-worker-1   apache/spark:3.5.9-scala2.12-java17-python3-ubuntu   "/opt/entrypoint.sh …"   spark-worker   46 seconds ago   Up 44 seconds               0.0.0.0:8091->8081/tcp, [::]:8091->8081/tcp

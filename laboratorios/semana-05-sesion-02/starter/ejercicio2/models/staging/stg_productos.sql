@@ -1,3 +1,2 @@
--- TODO 1: lista las columnas de raw_productos que el resto del proyecto usa.
-select *
+select id_producto, categoria, precio
 from raw_productos

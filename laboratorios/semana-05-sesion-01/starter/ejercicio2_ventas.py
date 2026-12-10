@@ -14,32 +14,43 @@ con = duckdb.connect("ventas.duckdb")
 
 print("Paso 1: cargar los dos archivos")
 # TODO 1: crea las tablas ventas y productos a partir de sus CSV.
+con.execute("CREATE OR REPLACE TABLE ventas AS SELECT * FROM read_csv_auto('ventas.csv')")
+con.execute("CREATE OR REPLACE TABLE productos AS SELECT * FROM read_csv_auto('productos.csv')")
 print(con.execute("SHOW TABLES").df())
 
 print()
 print("Paso 2: cuantas ventas hay")
 # TODO 2: cuenta las filas de ventas.
-total_ventas = None
+total_ventas = con.execute("SELECT count(*) FROM ventas").fetchone()[0]
 print(f"Ventas: {total_ventas}")
 
 print()
 print("Paso 3: unidades por producto")
 # TODO 3: total de unidades por id_producto, sin unir con productos.
-unidades_por_producto = None
+unidades_por_producto = con.execute("""
+    SELECT id_producto, sum(unidades) AS unidades
+    FROM ventas GROUP BY id_producto ORDER BY id_producto
+""").df()
 print(unidades_por_producto)
 
 print()
 print("Paso 4: monto por categoria")
 # TODO 4: une ventas con productos y calcula el monto total
 # (unidades * precio) por categoria.
-monto_por_categoria = None
+monto_por_categoria = con.execute("""
+    SELECT categoria, sum(unidades * precio) AS monto_total
+    FROM ventas JOIN productos USING (id_producto)
+    GROUP BY categoria ORDER BY monto_total DESC
+""").df()
 print(monto_por_categoria)
 
 print()
 print("Paso 5: lo que el JOIN deja afuera")
 # TODO 5: cuantas ventas no aparecen en el resultado del JOIN del Paso 4.
 # Pista: compara el total del Paso 2 con un COUNT(*) sobre el JOIN.
-ventas_perdidas = None
+ventas_perdidas = total_ventas - con.execute(
+    "SELECT count(*) FROM ventas JOIN productos USING (id_producto)"
+).fetchone()[0]
 print(f"Ventas que el JOIN deja afuera: {ventas_perdidas}")
 
 

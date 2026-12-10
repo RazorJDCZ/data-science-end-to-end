@@ -1,0 +1,4 @@
+objeto_retirado=stage temporal de la ejecucion fallida
+archivos_retirados=1
+archivos_restantes_en_prefijo=0
+tablas_de_PSET2_DB_modificadas=False

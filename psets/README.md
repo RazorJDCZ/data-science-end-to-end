@@ -13,6 +13,14 @@ En la Semana 16, Sesión 1 presentas el proyecto completo, tal como quedó en el
 
 Los cuatro PSets valen en conjunto 25% de la nota final, 6.25% cada uno.
 
+## Copias locales de las entregas
+
+Las copias conservan el código, los documentos y la evidencia de cada etapa dentro de la carpeta del PSet. Para consultar o reproducir una entrega, empieza por su propio README.
+
+- [PSet 2 final](pset-02/entrega/README.md) · Pipeline, memo y evidencia.
+- [PSet 3 final](pset-03/entrega/README.md) · Versión de la rama principal del repositorio del equipo, con notebooks, resultados y memo.
+- [PSet 4](pset-04/entrega/README.md) · Versión local de la rama `juandi`, con servicio, monitoreo y documentos de entrega. El CSV del replay sigue en [los datos locales del laboratorio](../laboratorios/semana-09-sesion-01/data/).
+
 ## La estructura de `proyecto/`
 
 ```

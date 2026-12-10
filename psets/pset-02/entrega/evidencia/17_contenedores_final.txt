@@ -1,0 +1,7 @@
+NAME                   IMAGE                                                                     COMMAND                  SERVICE        CREATED          STATUS                      PORTS
+pset2-dbt-1            sha256:094420df57536f3ad33a22adf8163e2f802a1b012d8e61131c8f0f27106834f9   "dbt --version"          dbt            19 minutes ago   Exited (0) 18 minutes ago   
+pset2-kestra-1         kestra/kestra:v1.3.40                                                     "docker-entrypoint.s…"   kestra         19 minutes ago   Up 18 minutes               0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+pset2-kestra-init-1    curlimages/curl:8.22.0                                                    "sh /kestra/deploy_f…"   kestra-init    24 minutes ago   Exited (0) 24 minutes ago   
+pset2-postgres-1       postgres:16                                                               "docker-entrypoint.s…"   postgres       24 minutes ago   Up 24 minutes (healthy)     5432/tcp
+pset2-spark-master-1   apache/spark:3.5.9-scala2.12-java17-python3-ubuntu                        "/opt/entrypoint.sh …"   spark-master   19 minutes ago   Up 18 minutes               0.0.0.0:8090->8080/tcp, [::]:8090->8080/tcp
+pset2-spark-worker-1   apache/spark:3.5.9-scala2.12-java17-python3-ubuntu                        "/opt/entrypoint.sh …"   spark-worker   24 minutes ago   Up 24 minutes               0.0.0.0:8091->8081/tcp, [::]:8091->8081/tcp

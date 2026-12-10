@@ -1,3 +1,3 @@
--- TODO 3: une las ventas con su producto y calcula el monto de cada venta
--- (unidades * precio), leyendo los modelos de staging.
-select 1 as pendiente
+select v.id_venta, v.fecha, p.categoria, v.unidades * p.precio as monto
+from {{ ref('stg_ventas') }} as v
+join {{ ref('stg_productos') }} as p using (id_producto)

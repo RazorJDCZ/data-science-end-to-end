@@ -1,0 +1,74 @@
+ Image ecu911-dbt:1.9.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 592B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 595B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 37B done
+#6 DONE 0.0s
+
+#7 [3/5] COPY requirements.txt /tmp/dbt-requirements.txt
+#7 CACHED
+
+#8 [2/5] RUN apt-get update     && apt-get install -y --no-install-recommends git ca-certificates     && rm -rf /var/lib/apt/lists/*
+#8 CACHED
+
+#9 [4/5] RUN python -m pip install --no-cache-dir -r /tmp/dbt-requirements.txt     && python -m pip check
+#9 CACHED
+
+#10 [5/5] WORKDIR /usr/app/dbt
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:b4972d45ee6f334c49342bfb1612fdcda7954657851539abb416e71d4821852d done
+#11 exporting config sha256:1eda5edb2824659fcb1936caed867fa807b1bca1652cffa31c6277e20536c426 done
+#11 exporting attestation manifest sha256:c1d2623d27e8fb1a214ef5d44634b11e7546c547bb878c8e63ad5a1c61321a1e
+#11 exporting attestation manifest sha256:c1d2623d27e8fb1a214ef5d44634b11e7546c547bb878c8e63ad5a1c61321a1e 0.0s done
+#11 exporting manifest list sha256:40ccd042ab151fe340a284490ac7180ee6e15e42c968cb9f5a8dce3d5eead2ee 0.0s done
+#11 naming to docker.io/library/ecu911-dbt:1.9.0 done
+#11 unpacking to docker.io/library/ecu911-dbt:1.9.0 0.0s done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image ecu911-dbt:1.9.0 Built 
+ Container pset2-postgres-1 Running 
+ Container pset2-kestra-1 Running 
+ Container pset2-dbt-1 Recreate 
+ Container pset2-dbt-1 Recreated 
+ Container pset2-dbt-1 Starting 
+ Container pset2-dbt-1 Started 
+ Container pset2-postgres-1 Waiting 
+ Container pset2-dbt-1 Waiting 
+ Container pset2-postgres-1 Healthy 
+ Container pset2-dbt-1 Exited 
+ Container pset2-kestra-init-run-b86f38aece83 Creating 
+ Container pset2-kestra-init-run-b86f38aece83 Created 
+Esperando a que la API de Kestra responda en http://kestra:8080 ...
+Kestra responde.
+OK         /kestra/flows/ecu911_dbt_build.yml
+OK         /kestra/flows/ecu911_ingest_month.yml
+OK         /kestra/flows/ecu911_ingest_scheduled.yml
+OK         /kestra/flows/ecu911_run_all.yml
+OK         /kestra/flows/ecu911_snowflake_setup.yml
+OK         /kestra/flows/ecu911_spark_obt.yml
+OK         /kestra/flows/ecu911_transform.yml
+Todos los flows desplegados.
+Proyecto dbt subido a namespace files: 26 archivos.
+Jobs de Spark subidos a namespace files.

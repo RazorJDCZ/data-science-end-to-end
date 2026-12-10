@@ -1,4 +1,6 @@
-# Semana 15, Sesión 1: Ética operativa y criterios de retirada de modelos
+# Juan Diego Cadena, 329220
+
+## Semana 15, Sesión 1: Ética operativa y criterios de retirada de modelos
 
 > Objetivo de la sesión: argumentar bajo qué criterios operativos y éticos el modelo de tu proyecto, u otro caso real discutido en clase, debería ajustarse o retirarse de producción.
 
@@ -16,17 +18,17 @@ A partir de la lectura previa:
 
 **¿En qué fases divide el artículo la vida de un modelo? ¿Qué dice sobre cuándo hay que retirarlo y qué hay que hacer al retirarlo?**
 
-_(tu respuesta)_
+El artículo divide el ciclo en desarrollo y entrenamiento, evaluación y pruebas, despliegue y monitoreo, mantenimiento y mejora continua, y retirada. Cuando el modelo queda obsoleto o incumple una exigencia, pide documentar la salida, definir cómo conservar o eliminar los datos y dejar evidencia para auditoría.
 
 **El artículo dice que un modelo se retira cuando queda obsoleto o deja de cumplir una norma. ¿Alcanza eso para decidir, un lunes cualquiera, si el modelo de tu proyecto se apaga?**
 
-_(tu respuesta)_
+Para decidir ese lunes necesito un criterio observable: cuánto error hace daño, cuántos períodos deben confirmarlo y quién puede cambiar el proceso. También necesito saber qué usaría el equipo si se apaga, porque dejarlo sin información tiene un costo.
 
 ## Pregunta de apertura
 
 La sesión pasada te pregunté bajo qué condición apagarías el modelo de tu proyecto, y quién tendría que enterarse. Escribe tu respuesta de entonces, o la de hoy si cambió.
 
-_(tu respuesta)_
+Pausaría el pronóstico automático al confirmar dos semanas completas con costo de error ≥12,60, o ese mismo día si un fallo deja el lote fuera de su plazo de uso. Operaciones toma la decisión con datos y avisa a las coordinaciones zonales. La guardia puede recurrir al conteo de la semana anterior o hacer el ajuste manual si faltan datos.
 
 ## Ejercicio 1: el criterio de la tarifa, en código
 
@@ -38,29 +40,29 @@ python criterio_retirada.py
 
 **Respuesta 1 (TODO 1 y 2):** el 47% de los pasajeros pagó más de 20% sobre lo estimado en la semana del 16 de noviembre. ¿Apagarías el modelo esa misma semana, o esperarías a la siguiente? ¿Qué pierdes en cada caso?
 
-_(tu respuesta)_
+Seguiría el criterio de dos semanas para el retiro general. La semana del 16 ya justifica ajustar y mostrar un rango con la tarifa vigente, porque el 46,8% pagó más de 20% por encima de su estimación. Conté en centavos para que un cobro exactamente 20% superior quede fuera. Apagar de inmediato evita más estimaciones engañosas, pero quita una referencia útil si fue un salto aislado. Esperar sin cambiar cómo se presenta el precio expone a los pasajeros otro período.
 
 **Respuesta 2 (TODO 3):** antes del aumento del 16 de noviembre, el modelo parecía funcionar: solo 4.4% de los pasajeros pagaba más de 20% sobre lo estimado. ¿Crees que eso vale igual para todas las zonas de origen? ¿Cuál esperas que esté peor, y por qué?
 
-_(tu respuesta)_
+Esperaría más error donde el modelo tuvo menos ejemplos de trayectos parecidos, aunque eso no dice por sí solo qué zona saldrá peor. Con el corte de 30 viajes, quedó **Harlem: 4 de 39 (10,3%)** frente a **4,4%** global. El tamaño de la muestra justifica revisar los cuatro casos con Operaciones antes de atribuirles una causa.
 
 **Respuesta 3 (TODO 4):** la tabla final dice `ajustar` en la semana del 16 y `retirar` en la del 23. ¿Qué tiene que pasar el día que el script dice `retirar`? ¿Qué ve el pasajero en la app a partir de ese momento?
 
-_(tu respuesta)_
+El 23 se cumple la segunda semana por encima de 25% y `retirar` tiene prioridad sobre `ajustar`. La app deja de mostrar el importe de la versión vieja y pasa al rango del tarifario vigente si lo puede calcular. Si falta esa información, muestra que el estimado está temporalmente fuera de servicio antes de pedir el viaje. Operaciones comunica el cambio y datos conserva la versión y los cobros para el análisis.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+El repositorio no incluye el enunciado ni las opciones del ConcepTest. Mi conclusión previa fue acordar los límites y el reemplazo antes de que ocurra un incidente.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+El global puede verse bien mientras un grupo ya asume más daño. Vigilaría a la vez el resultado por grupo y la madurez del dato, porque el tamaño de muestra y el retraso pueden cambiar la decisión.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+La comparación de votos requiere la discusión en pareja de la sesión.
 
 ## Ejercicio 2: el criterio del fraude
 
@@ -68,19 +70,19 @@ Solo o en pareja. Carpeta: [`starter/ejercicio2/`](./starter/ejercicio2/). Los p
 
 **Respuesta 1:** ¿qué decisión te dio la semana del 23 de noviembre? ¿Por qué el script no la juzga todavía, si su recall ya está calculado?
 
-_(tu respuesta)_
+El 14 de diciembre el script dice **esperar** para la semana del 23. El recall **0,394** es provisional: su domingo fue el 29 de noviembre y los 21 días terminan el 20 de diciembre. Los contracargos que todavía no llegan cambian cuántos fraudes existieron y cuántos se dejaron pasar. Los cinco pasos del comprobador dieron `OK`.
 
 **Respuesta 2:** ¿qué origen de tarjeta te salió para revisar? Ponlo en la unidad de quien paga: de cada 100 compras legítimas de ese grupo, ¿a cuántas el sistema las manda a revisión? ¿Y en el total?
 
-_(tu respuesta)_
+Las **tarjetas extranjeras**. Se enviaron a revisión 24 de 244 compras legítimas (unas **9,8 de cada 100**), frente a **3,5 de cada 100** en todo el conjunto anterior al cambio.
 
 **Respuesta 3:** ese grupo aparece en las semanas en que el modelo funcionaba bien: el recall era 0.77 y 0.74. ¿Ajustar, retirar o seguir igual? ¿Quién tendría que decidirlo, y qué necesita saber?
 
-_(tu respuesta)_
+Ajustaría el proceso y haría una revisión humana de ese grupo. No aplicaría de entrada un límite distinto por origen. Fraude y Operaciones deberían decidir con Cumplimiento después de revisar volumen, costo, demoras y rechazos para los clientes, y comparar alternativas en pagos maduros. Si se confirma daño grave y el proceso de revisión no basta, el responsable puede pausar la decisión automática.
 
 **Si terminas antes:** cambia `HOY` a `"2026-12-21"` y corre de nuevo. ¿Qué cambia en la semana del 23, y por qué una semana de espera cambió la decisión?
 
-_(tu respuesta)_
+Con `python criterio_fraude.py --hoy 2026-12-21`, la semana del 23 pasa de **esperar** a **retirar**. Se confirman 82 fraudes en vez de 66 y su costo sube de US$1.717 parcial a **US$2.056**. La del 16 había costado US$2.359. Ya hay dos semanas maduras consecutivas sobre el umbral de US$1.734.
 
 ## Ejercicio 3: el criterio de retirada de tu proyecto
 
@@ -97,11 +99,11 @@ Usa tu proyecto en [`psets/proyecto/`](../../psets/README.md). Esta vez no hay p
 
 **¿Qué condición de tu criterio se hubiera cumplido ya, con los datos de tu monitoreo de las Semanas 13 y 14?**
 
-_(tu respuesta)_
+En el registro local de 13.2 revisaría primero la cobertura: había 21 predicciones de un solo cantón. Sus errores ameritan revisar ese cantón, pero la muestra no permite activar el retiro de todo el sistema. En 14.1 el cambio de mezcla supera 0,02 y activa la revisión de entradas. El choque conceptual simula una sola semana y activa revisión inmediata del grupo de alta carga. El criterio general de dos semanas no se puede declarar cumplido con un solo período simulado. [Criterios y evidencia](../../psets/proyecto/docs/criterio_retirada.md).
 
 **¿En qué grupo de tus datos el error del modelo perjudica más, y por qué ese y no otro?**
 
-_(tu respuesta)_
+En el cuartil de cantones con más emergencias históricas hubo más casos faltantes por cantón-día cuando el modelo subestimó. Eso puede dejar sin capacidad prevista a las coordinaciones que cubren más casos. También revisaría los cantones pequeños porque pocos casos pueden agotar sus recursos y el promedio no refleja la capacidad de cada zona.
 
 ## Antes de la próxima sesión
 

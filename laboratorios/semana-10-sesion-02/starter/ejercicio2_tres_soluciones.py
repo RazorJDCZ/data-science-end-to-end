@@ -87,11 +87,11 @@ def escribir_prompt():
         "orden de los viajes sin tarifa, sin texto adicional. La distancia esta en "
         "kilometros; si falta, el valor esta vacio.\n\n"
         "Viajes con tarifa:\n"
-        + filas_ejemplo.to_csv(index=False)
+        + filas_ejemplo.to_csv(index=False, lineterminator="\n")
         + "\nViajes sin tarifa:\n"
-        + muestra[LEGIBLES].to_csv(index=False)
+        + muestra[LEGIBLES].to_csv(index=False, lineterminator="\n")
     )
-    with open("prompt_llm.txt", "w") as archivo:
+    with open("prompt_llm.txt", "w", encoding="utf-8", newline="\n") as archivo:
         archivo.write(texto)
     return texto
 

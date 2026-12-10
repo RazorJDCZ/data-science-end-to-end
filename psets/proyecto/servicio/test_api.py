@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from modelado.pipeline_proyecto import CATEGORICAS, NUMERICAS, YA_LISTAS
+from monitoreo.deriva import MonitorDeDeriva
 from servicio import api
 
 
@@ -45,6 +46,7 @@ def servicio_preparado(tmp_path, monkeypatch):
     monkeypatch.setattr(api, "VERSION_MODELO", "7")
     monkeypatch.setattr(api, "RUTA_REGISTRO", tmp_path / "predicciones.jsonl")
     monkeypatch.setattr(api, "metricas", api.Metricas())
+    monkeypatch.setattr(api, "monitor_deriva", None)
     return TestClient(api.app), modelo, tmp_path / "predicciones.jsonl"
 
 
@@ -107,3 +109,44 @@ def test_metricas_separan_errores_de_validacion_y_servidor(servicio_preparado, m
     assert resumen["errores_servidor"] == 1
     assert resumen["latencia_p50_ms"] > 0
     assert resumen["latencia_p95_ms"] > 0
+
+
+def test_deriva_alerta_solo_con_ventana_completa_y_distinta(servicio_preparado, monkeypatch):
+    cliente, _, _ = servicio_preparado
+    monitor = MonitorDeDeriva({
+        "ventana": 4,
+        "umbral": 0.15,
+        "features": {
+            "n_emergencias": {"cortes": [30], "proporciones": [0.5, 0.5]},
+            "media_prev_7d": {"cortes": [30], "proporciones": [0.5, 0.5]},
+        },
+    })
+    monkeypatch.setattr(api, "monitor_deriva", monitor)
+    assert cliente.get("/deriva").json()["psi"] == {}
+
+    for caso in range(4):
+        volumen = 20 if caso % 2 == 0 else 50
+        entrada = dict(ENTRADA, cod_canton=f"01{caso:02}", n_emergencias=volumen, media_prev_7d=volumen)
+        assert cliente.post("/predecir_emergencias", json=entrada).status_code == 200
+        assert cliente.post("/predecir_emergencias", json=entrada).status_code == 200
+        assert cliente.get("/deriva").json()["predicciones_en_ventana"] == caso + 1
+
+    estable = cliente.get("/deriva").json()
+    assert estable["estado"] == "listo" and not estable["alerta"]
+    assert estable["psi"] == {"n_emergencias": 0.0, "media_prev_7d": 0.0}
+
+    for caso in range(4, 8):
+        entrada = dict(ENTRADA, cod_canton=f"01{caso:02}", n_emergencias=60, media_prev_7d=60)
+        assert cliente.post("/predecir_emergencias", json=entrada).status_code == 200
+
+    desviado = cliente.get("/deriva").json()
+    assert desviado["alerta"] is True
+    assert desviado["predicciones_en_ventana"] == 4
+    assert desviado["psi"]["n_emergencias"] > monitor.umbral
+
+
+def test_deriva_distingue_referencia_ausente(servicio_preparado):
+    cliente, _, _ = servicio_preparado
+    estado = cliente.get("/deriva").json()
+    assert estado["estado"] == "referencia_no_disponible"
+    assert estado["alerta"] is None

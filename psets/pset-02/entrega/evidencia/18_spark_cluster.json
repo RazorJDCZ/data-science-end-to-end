@@ -1,0 +1,14 @@
+{
+  "status": "ALIVE",
+  "url": "spark://spark-master:7077",
+  "workers": 1,
+  "cores": 2,
+  "coresused": 0,
+  "memory": 2048,
+  "memoryused": 0,
+  "activeapps": 0,
+  "completedapps": 2,
+  "worker_states": [
+    "ALIVE"
+  ]
+}

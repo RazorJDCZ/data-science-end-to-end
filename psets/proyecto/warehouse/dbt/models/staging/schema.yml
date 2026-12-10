@@ -1,0 +1,13 @@
+version: 2
+sources:
+  - name: raw
+    schema: main
+    tables:
+      - name: emergencias_raw
+models:
+  - name: stg_emergencias
+    columns:
+      - name: canton_dia
+        data_tests: [not_null, unique]
+      - name: n_emergencias
+        data_tests: [not_null]

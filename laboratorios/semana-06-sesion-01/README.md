@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 6, Sesión 1: Procesamiento por lotes de datos históricos
 
 > Objetivo de la sesión: procesar los datos históricos de tu proyecto, que no caben en memoria, mediante un job de procesamiento distribuido por lotes.
@@ -23,17 +25,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué distingue a un job de procesamiento por lotes (batch) de un job de procesamiento en tiempo real (streaming)?**
 
-_(tu respuesta)_
+Un trabajo batch toma un conjunto acumulado y termina. Streaming mantiene el procesamiento activo a medida que llegan eventos o microlotes.
 
 **El artículo describe el procesamiento distribuido como una forma de repartir el trabajo entre varias máquinas o núcleos. ¿Qué problema resuelve repartir el trabajo, que un solo proceso de pandas no resuelve?**
 
-_(tu respuesta)_
+El motor distribuye datos y cómputo entre particiones. Puede procesar un volumen que excede la memoria de un proceso y evita esperar a una sola máquina.
 
 ## Pregunta de apertura
 
 Tu pipeline de la Semana 4 lleva semanas acumulando el histórico de tu proyecto. Un día ese archivo pesa más que la memoria RAM de tu laptop. ¿Qué le pasa exactamente a un script de pandas que intenta leerlo con `pd.read_csv()`, y por qué?
 
-_(tu respuesta)_
+`pd.read_csv()` por defecto materializa el dataset entero y sus representaciones intermedias. Si no caben, el sistema usa memoria virtual, se vuelve muy lento o la carga falla.
 
 ## Ejercicio 1: ventas por categoría, con Spark
 
@@ -46,33 +48,33 @@ python3 ejercicio1_spark.py
 
 **Respuesta 1 (TODO 1), antes de ver la solución:** con el filtro escrito, `spark.read.csv(...)` y `.filter(...)` todavía no ejecutan nada. ¿En qué línea del script se lee de verdad el archivo?
 
-_(tu respuesta)_
+Al ejecutar una acción como `count()`, `show()` o la escritura Spark evalúa el plan. `inferSchema=True` puede hacer una lectura previa para inferir tipos.
 
 **Respuesta 2 (TODO 2 y 3):** ¿qué método de la API de Spark esperas que sea el equivalente del `GROUP BY` de SQL que usaste con DuckDB? ¿Cuántas filas tendrá `resumen`?
 
-_(tu respuesta)_
+`groupBy(...).agg(...)` equivale al agrupamiento. Con las tres categorías de ejemplo espero tres filas.
 
 **Respuesta 3 (TODO 4):** cuando `resumen.write.csv(...)` corre, ¿esperas un solo archivo `.csv`, como `df.to_csv()` de pandas, o algo distinto?
 
-_(tu respuesta)_
+Spark escribe un directorio de salida con partes, encabezados y un marcador `_SUCCESS`. No asumiría un único archivo ni un nombre fijo por parte.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota los números y lo que apareció en `resumen_por_categoria/`)_
+El filtro, la columna de monto, la agrupación y la escritura quedaron ejecutados con Spark 3.5.9 y Java 17 en Docker. En esta corrida quedó una parte `part-*` con las tres categorías y el marcador `_SUCCESS`. La cantidad de partes puede cambiar con las particiones.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+El repositorio no trae las alternativas del voto.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+Las transformaciones preparan un plan. Una acción lo materializa y las particiones determinan el reparto del trabajo.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+El intercambio de opiniones corresponde a la actividad presencial.
 
 ## Ejercicio 2: costo de envíos por ciudad
 
@@ -84,15 +86,15 @@ python3 ejercicio2_envios.py
 
 **Respuesta 1:** ¿qué ciudad tiene el costo total más alto, y cuántos envíos quedaron fuera por no estar entregados?
 
-_(tu respuesta)_
+Guayaquil tuvo el mayor costo, 48,00. Quedaron fuera cuatro envíos no entregados. El costo total de los entregados fue 96,75 en Spark y en pandas. Pasaron las cinco comprobaciones.
 
 **Respuesta 2:** en el TODO 5, pandas leyó el archivo completo en memoria. ¿Por qué tiene sentido verificar contra pandas en este archivo, y por qué no lo harías con el histórico de la pregunta de apertura, el que ya no cabe en la RAM de tu laptop?
 
-_(tu respuesta)_
+El archivo pequeño permite calcular un control independiente y revisar todas las filas. En un historial que no cabe en RAM haría el control por bloques, fechas o agregados de referencia.
 
 **Si terminas antes:** en el Ejercicio 1, `monto_total` de hogar salió `215.23000000000002`. ¿Es un error de Spark? ¿Lo verías también con pandas?
 
-_(tu respuesta)_
+Es redondeo de punto flotante. También se puede observar en pandas. Para dinero exacto usaría centavos enteros o decimales de escala fija.
 
 ## Ejercicio 3: reescribe una transformación de tu proyecto como job de Spark
 
@@ -102,19 +104,19 @@ Elige una transformación de pandas que ya escribiste sobre el archivo históric
 
 Reemplaza la ruta del archivo histórico real de tu proyecto.
 
-_(tu ruta de archivo, y cuántas filas leyó Spark)_
+`psets/proyecto/data/processed/emergencias.csv`, con 40.992 filas.
 
 ### Paso 2: reescribe tu transformación (10 minutos)
 
 Con `withColumn()` para la columna calculada y `groupBy().agg()` para la agregación, reproduce exactamente el mismo cálculo que ya hacías con pandas.
 
-_(tu transformación, y qué pregunta de tu proyecto responde)_
+Sumé `n_emergencias` como entero por provincia para comparar la carga acumulada con el mismo cálculo de dbt. [Job de Spark](../../psets/proyecto/procesamiento/job_spark.py).
 
 ### Paso 3: corre el job y compara contra pandas (5 minutos)
 
 Confirma que el resultado de Spark coincide con el resultado que ya conocías de pandas.
 
-_(qué mostró tu job, y si coincidió con lo que esperabas)_
+Spark, dbt y la suma independiente del CSV devolvieron los mismos totales provinciales. Pichincha registró 404.417 y Guayas 389.690. El total fue 1.642.741.
 
 ## Antes de la próxima sesión
 
@@ -122,4 +124,4 @@ Ya reescribiste una transformación de tu proyecto para que corra en particiones
 
 Pregunta: hoy procesaste un histórico ya acumulado, de una sola vez. ¿Qué pasa si tu proyecto necesita reaccionar a cada dato nuevo apenas llega, sin esperar a que se acumule un lote?
 
-_(tu respuesta)_
+Si la decisión pierde valor entre lotes, publicaría eventos en un log, con claves y fechas, y usaría un consumidor que procese y monitoree cada llegada.

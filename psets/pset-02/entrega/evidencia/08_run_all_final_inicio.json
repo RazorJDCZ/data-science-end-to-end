@@ -1,0 +1,14 @@
+{
+  "id": "6083GP5JMK8sYRRSQfha2i",
+  "namespace": "ecu911",
+  "flowId": "run_all",
+  "inputs": {
+    "desde": "2026-08",
+    "hasta": "2026-08",
+    "setup": false
+  },
+  "database": "PSET2_FINAL_DB",
+  "state": "CREATED",
+  "startDate": "2026-10-03T22:38:12.826723099Z",
+  "url": "http://localhost:8080/ui/main/executions/ecu911/run_all/6083GP5JMK8sYRRSQfha2i"
+}

@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 6, Sesión 2: Procesamiento en tiempo real: ¿lo necesita el proyecto?
 
 > Objetivo de la sesión: decidir si tu proyecto necesita procesamiento en tiempo real, y producir/consumir un flujo simple de eventos con una herramienta de streaming.
@@ -22,17 +24,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué gana un sistema al procesar eventos uno por uno o en microlotes, frente a esperar y procesarlos todos juntos?**
 
-_(tu respuesta)_
+Se puede reaccionar con baja latencia y mantener indicadores actualizados sin esperar el cierre del lote.
 
 **El artículo advierte que streaming no es gratis: agrega complejidad operativa real. ¿Qué tipo de complejidad menciona, comparado con un job de batch?**
 
-_(tu respuesta)_
+Hay que gestionar offsets, tiempo de evento, estado, retrasos, fallos y deduplicación. Un evento tardío o repetido requiere una regla explícita.
 
 ## Caso de apertura
 
 Un compañero de clase construye un sistema de recomendación de productos y quiere que se actualice apenas un cliente hace clic en algo. Otro construye un modelo que predice el precio de una casa a partir de datos que se publican una vez al mes. ¿Cuál de los dos proyectos se beneficia de procesar los datos en tiempo real, y cuál no gana nada haciéndolo?
 
-_(tu respuesta)_
+La recomendación puede reaccionar a clics recientes. El precio de vivienda tiene entradas mensuales, así que un lote según su fecha de publicación es suficiente.
 
 ## Ejercicio 1: producir y consumir pedidos
 
@@ -46,37 +48,37 @@ python3 ejercicio1_consumidor.py
 
 **Respuesta 1 (TODO 1), antes de ver la solución:** el productor imprimió los 10 eventos y el consumidor no recibió ninguno. ¿Qué le falta al productor?
 
-_(tu respuesta)_
+Falta enviar cada mensaje al tópico con `send()` y comprobar el envío antes de cerrar.
 
 **Respuesta 2 (TODO 2):** con el TODO 1 resuelto, el consumidor sigue sin recibir nada si lo corres después del productor, pero sí los recibe si ya estaba corriendo cuando el productor publicó. ¿Por qué?
 
-_(tu respuesta)_
+Con la política `latest` el consumidor arranca al final cuando no tiene un offset previo y solo ve llegadas posteriores. Para reproducir el ejemplo uso `earliest`.
 
 **Respuesta 3 (TODO 3):** ahora el consumidor imprime `b'{"id_pedido": 1, ...}'`. ¿Qué dos pasos de `serializar_evento` tiene que deshacer `deserializar_evento`, y en qué orden?
 
-_(tu respuesta)_
+Primero decodifico UTF-8 a texto. Después interpreto ese texto como JSON y obtengo el diccionario.
 
 **Respuesta 4 (TODO 4):** si corres el consumidor una segunda vez, ¿vuelve a mostrar los 10 eventos? Y si corres el productor otra vez, ¿el tópico queda con 10 o con 20?
 
-_(tu respuesta)_
+Con el consumidor de la práctica, sin grupo persistente y en `earliest`, sí vuelve a leer los 10. Repetir el productor agrega otros 10 al tópico.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota el resumen final después de cada corrida)_
+Redpanda entregó los 10 pedidos: 4 hogar, 3 ropa y 3 electrónica. El segundo ejercicio recibió ocho lecturas y todas las comprobaciones dieron OK.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+Las opciones del voto no están incluidas.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+Dos consumidores independientes pueden leer los mismos mensajes. Un grupo consumidor distribuye particiones y conserva progreso.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+El contraste de votos se completa en la actividad de clase.
 
 ## Ejercicio 2: alertas de temperatura
 
@@ -89,15 +91,15 @@ python3 ejercicio2_consumidor.py
 
 **Respuesta 1:** ¿cuántas alertas aparecieron, de qué sensor, y en qué momento las imprimió el consumidor: al final, o a medida que llegaba cada lectura?
 
-_(tu respuesta)_
+Dos alertas del sensor `techo`, de 31,5 y 33,0 °C. Se imprimieron a medida que llegó cada lectura.
 
 **Respuesta 2:** si el productor corriera todo el día enviando una lectura por minuto, ¿en qué cambiaría tu consumidor? ¿Seguiría teniendo sentido `consumer_timeout_ms`?
 
-_(tu respuesta)_
+En un servicio continuo quitaría el timeout corto de demostración, aplicaría apagado ordenado y registraría offsets y estado.
 
 **Si terminas antes:** abre dos terminales y corre el consumidor del Ejercicio 2 en las dos al mismo tiempo, y después el productor. ¿Las dos reciben las 8 lecturas, o se las reparten? Compáralo con tu voto del ConcepTest.
 
-_(tu respuesta)_
+Sin grupo común ambas instancias leen todo el tópico. Con el mismo grupo se reparten las particiones disponibles. Si solo hay una partición, una queda sin asignación.
 
 ## Ejercicio 3: tu propio proyecto, ¿streaming o batch?
 
@@ -107,17 +109,17 @@ Aplica las dos preguntas que decidieron el caso de apertura a tu propio proyecto
 
 ¿La decisión que tu proyecto habilita pierde valor si se toma con datos de hace una hora, un día o una semana? ¿Los datos de tu proyecto llegan de forma continua e impredecible, o en bloques ya definidos?
 
-_(tus respuestas, y tu conclusión: streaming o batch)_
+Batch diario. La planificación a t+3 pierde valor si el lote falta un día completo y puede usar la agregación cerrada cada noche. Una alerta operativa en tiempo real sería otro producto, con otra fuente.
 
 ### Paso 2: escribe tu productor (7 minutos)
 
 Reemplaza el tópico y los eventos de ejemplo por al menos un evento representativo de tu propio proyecto.
 
-_(tu tópico, y los eventos que publicaste)_
+Publiqué en `ecu911-volumen-diario` un cierre de Cuenca, clave `0101/2026-04-01`, con 445 emergencias. [Productor](../../psets/proyecto/procesamiento/productor.py).
 
 ### Paso 3: escribe tu consumidor y confirma que recibe lo publicado (8 minutos)
 
-_(qué mostró tu consumidor al correrlo)_
+El consumidor recibió ese evento y reportó un cantón-día distinto. En Windows Python 3.12 probé con `kafka-python==2.2.15`; el entorno 3.11 del curso conserva su versión fijada. [Consumidor](../../psets/proyecto/procesamiento/consumidor.py).
 
 ## Al terminar
 
@@ -135,4 +137,4 @@ Ya decidiste si tu proyecto necesita streaming, y produjiste/consumiste tu prime
 
 Pregunta: llevas cuatro semanas construyendo piezas sueltas del pipeline de tu proyecto (contenedor, infraestructura, orquestación, calidad, warehouse, modelado, batch, streaming). ¿Qué falta para que todas esas piezas corran juntas, de principio a fin, sin que tengas que ejecutarlas una por una a mano?
 
-_(tu respuesta)_
+Falta ordenar dependencias, acordar qué archivo entrega cada etapa y definir cuándo se vuelve a ejecutar sin duplicar resultados. El orquestador conserva estado y evidencia.

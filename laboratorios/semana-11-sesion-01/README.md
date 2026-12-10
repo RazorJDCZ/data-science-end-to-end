@@ -129,8 +129,8 @@ En esta primera selección elegí la **red neuronal**. Su `run_id` es `cfe8821f1
 
 Los entregables quedaron junto al pipeline:
 
-- [`experimentos_proyecto.ipynb`](../semana-09-sesion-02/plantilla-pipeline/experimentos_proyecto.ipynb)
-- [`corridas_proyecto.csv`](../semana-09-sesion-02/plantilla-pipeline/corridas_proyecto.csv)
+- [`experimentos_proyecto.ipynb`](../../psets/proyecto/modelado/experimentos_proyecto.ipynb)
+- [`corridas_proyecto.csv`](../../psets/proyecto/modelado/corridas_proyecto.csv)
 
 **Si otra persona clona tu repositorio, ¿qué necesita para obtener exactamente el mismo número? ¿Qué de eso quedó registrado en MLflow y qué no?**
 

@@ -26,7 +26,7 @@ datos = pd.read_csv(
     parse_dates=["fecha"],
 )
 
-# El modelo clasifica alta demanda a t+3 (y_3); su insumo es el conteo futuro real.
+# El objetivo de regresión es el conteo a t+3. y_3 se explora como etiqueta de pico.
 OBJETIVO = "obj_n_emergencias_t3"
 
 # Paso 1: resumen.

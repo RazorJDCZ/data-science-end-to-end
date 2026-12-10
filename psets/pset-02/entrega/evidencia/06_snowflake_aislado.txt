@@ -1,0 +1,53 @@
+ Image ecu911-dbt:1.9.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 592B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 595B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#3 DONE 0.8s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 37B done
+#6 DONE 0.0s
+
+#7 [2/5] RUN apt-get update     && apt-get install -y --no-install-recommends git ca-certificates     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt /tmp/dbt-requirements.txt
+#8 CACHED
+
+#9 [4/5] RUN python -m pip install --no-cache-dir -r /tmp/dbt-requirements.txt     && python -m pip check
+#9 CACHED
+
+#10 [5/5] WORKDIR /usr/app/dbt
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:b4972d45ee6f334c49342bfb1612fdcda7954657851539abb416e71d4821852d done
+#11 exporting config sha256:1eda5edb2824659fcb1936caed867fa807b1bca1652cffa31c6277e20536c426 done
+#11 exporting attestation manifest sha256:6c76173baa03b246c5988b15ab4fa9c53cad8250ca076cca33ddcbd1583d22d2 0.0s done
+#11 exporting manifest list sha256:b379fd84c9cd4b3259d5bd4bcae68cf2eddb64af1f9ee0df6096e26446803747 0.0s done
+#11 naming to docker.io/library/ecu911-dbt:1.9.0
+#11 naming to docker.io/library/ecu911-dbt:1.9.0 done
+#11 unpacking to docker.io/library/ecu911-dbt:1.9.0 0.0s done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image ecu911-dbt:1.9.0 Built 
+ Container pset2-dbt-run-167dc0df55d3 Creating 
+ Container pset2-dbt-run-167dc0df55d3 Created 
+OK: PSET2_FINAL_DB y esquemas BRONZE/SILVER/GOLD/OBT disponibles

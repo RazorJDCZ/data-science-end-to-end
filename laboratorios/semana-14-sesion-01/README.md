@@ -1,4 +1,6 @@
-# Semana 14, Sesión 1: Monitoreo en producción II: deriva de datos y deriva conceptual
+# Juan Diego Cadena, 329220
+
+## Semana 14, Sesión 1: Monitoreo en producción II: deriva de datos y deriva conceptual
 
 > Objetivo de la sesión: distinguir deriva de datos de deriva conceptual en el modelo de tu proyecto, y diseñar una alerta que detecte cuál de las dos lo está degradando.
 
@@ -16,17 +18,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué es la deriva de datos y qué es la deriva conceptual? Da un ejemplo de cada una.**
 
-_(tu respuesta)_
+La deriva de datos cambia la distribución de las entradas, por ejemplo, si en un feriado llegan muchos más viajes al aeropuerto. La conceptual cambia la relación entre las entradas y el resultado. Por ejemplo, dos trayectos con la misma distancia y horario pasan a costar distinto si sube el precio del taxímetro.
 
 **¿Por qué el artículo dice que hay que monitorear las dos, y no solo el desempeño del modelo?**
 
-_(tu respuesta)_
+El desempeño puede tardar en conocerse, como cuando todavía no llega el cobro. Las entradas permiten detectar cambios de inmediato. También hay cambios de entrada que no perjudican el desempeño y cambios conceptuales que solo se ven al comparar la predicción con el resultado. Vigilar ambos me ayuda a decidir qué investigar.
 
 ## Pregunta de apertura
 
 Desde el 16 de noviembre, el modelo de la tarifa se equivoca casi cuatro veces más que en prueba. Los viajes que recibe son del mismo tipo que los de octubre: las mismas zonas, las mismas distancias, las mismas horas. ¿Qué cambió, entonces? ¿Lo hubieras detectado mirando solo los viajes que llegan?
 
-_(tu respuesta)_
+Cambió lo que se cobra por el mismo trayecto. Una subida de tarifa por taxímetro encaja con lo observado. Mirar solo los viajes que llegan no lo mostraría: hace falta unir cada estimación con el cobro real y medir cómo cambia el error.
 
 ## Ejercicio 1: ¿deriva de datos o deriva conceptual?
 
@@ -36,41 +38,43 @@ Corre todas las celdas antes de tocar nada (**Run All**).
 
 **Respuesta 1 (TODO 1 y 2):** antes de medir las semanas normales, ¿qué PSI esperas para una semana en la que nada cambió? Después de medirlas: ¿cuál fue el máximo en 200 semanas?
 
-_(tu respuesta)_
+Esperaba un PSI cercano a cero, aunque con 300 muestras iba a variar por azar. Después de 200 semanas, el máximo fue **0,1214** para distancia y **0,1091** para zona. Antes de completar los TODO, el notebook corrió de principio a fin, midió una sola semana normal y devolvió PSI cero incluso en el feriado.
 
 **Respuesta 2 (TODO 3 y 4):** antes de correr, ¿qué esperas que pase con el PSI y con el MAE en la semana de feriado? ¿Y en la semana del aumento?
 
-_(tu respuesta)_
+Antes de correr esperaba que en feriado subiera el PSI de distancia y zona por la mezcla de viajes. El MAE podía variar si los viajes que ganaban peso eran más fáciles o más difíciles. Con el aumento esperaba un MAE mayor y el mismo PSI que en la semana normal de esa misma semilla, ya que solo cambia la tarifa cobrada.
 
 **Respuesta 3 (Paso 4):** en la semana de feriado con peso 8, el PSI es más de diez veces el de una semana normal. ¿Empeoró el modelo? ¿Por qué?
 
-_(tu respuesta)_
+No empeoró en esta simulación. Al darle peso 8 a los viajes al aeropuerto, el PSI de distancia pasó de **0,0510** a **0,5422** y el MAE promedio bajó de **US$1,1919** a **US$0,9440**. El muestreo cambió el peso de tipos de viaje, conservó sus tarifas y dejó una mezcla que este modelo estimaba con menos error.
 
 **Respuesta 4 (Paso 5):** ¿qué umbral de PSI elegirías para la alerta, y con qué dos números de la tabla lo justificas?
 
-_(tu respuesta)_
+Elegiría **0,15**. La tabla reportó **0 de 200** falsas alertas normales y **195 de 200 (97,5%)** detecciones del feriado ×4. En 0,10 se detectaron todos los feriados, pero hubo ocho alertas normales. El 0,15 es un buen punto de partida para este servicio y este tamaño de ventana.
 
 **Lo que mostró la simulación:**
 
 | Escenario | PSI de distancia | PSI de zona | MAE |
 |---|---|---|---|
-| Semanas normales (máximo de 200) | _(…)_ | _(…)_ | _(…)_ |
-| Feriado, aeropuerto ×4 | _(…)_ | _(…)_ | _(…)_ |
-| Aumento de 20% | _(…)_ | _(…)_ | _(…)_ |
+| Semanas normales (máximo de 200) | 0,1214 | 0,1091 | US$1,3164 |
+| Feriado, aeropuerto ×4 | 0,1887 | 0,1964 | US$0,9694 |
+| Aumento de 20% | 0,0767 | 0,0615 | US$4,1638 |
+
+El feriado y el aumento usan semilla 1. Cada máximo de la primera fila se tomó por separado entre las 200 semanas.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+El repositorio no trae la pregunta ni las alternativas del ConcepTest. Mi conclusión previa fue que un PSI alto merece revisión, y que la degradación se verifica con resultados reales.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+El PSI mide la distribución de las entradas. En la simulación del feriado cambió la mezcla y el MAE bajó. Con el aumento ocurrió lo contrario: se mantuvieron las entradas y el error creció.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+La comparación de votos requiere la discusión en pareja de la sesión.
 
 ## Ejercicio 2: la alerta, en el servicio
 
@@ -85,19 +89,19 @@ python simular_semanas.py
 
 **Respuesta 1:** ¿qué dijo `/deriva` después de cada semana? ¿Alguna alerta te sorprendió, o te faltó?
 
-_(tu respuesta)_
+Las cinco comprobaciones dieron `OK`. Con 300 viajes por ventana, la semana normal devolvió PSI **0,0534** (distancia) y **0,0546** (zona), sin alerta. En feriado fueron **0,2580** y **0,2211**, con alerta. Con el aumento fueron **0,0578** y **0,0477**, sin alerta. Esa última ausencia de alerta es coherente con que cambiaron los cobros.
 
 **Respuesta 2:** la alerta del monitor no dijo nada en la semana del aumento, que es la que más empeora el modelo. ¿Qué alerta de la sesión pasada sí la habría visto, y por qué tarda más?
 
-_(tu respuesta)_
+La alerta de MAE semanal del monitoreo de la sesión 13 detectaría el aumento del error. Tarda hasta que llegan los cobros y se pueden emparejar con las predicciones de esa versión.
 
 **Respuesta 3:** escribe la regla que usaría el equipo para decidir, con las dos alertas (la de deriva de este ejercicio y la del MAE de la sesión pasada), si lo que pasa es deriva de datos, deriva conceptual o nada. ¿Qué haría en cada caso?
 
-_(tu respuesta)_
+Con PSI y MAE normales mantengo el monitoreo. Con PSI alto y MAE estable reviso si la mezcla cambió por calendario o por una carga de datos defectuosa. Con MAE alto y PSI bajo verifico etiquetas, cambios de tarifa y variables que el monitor no cubre. Si suben ambos, investigo la calidad de entrada y el error por segmento antes de apostar por una sola causa.
 
 **Si terminas antes:** el monitor mira solo dos features. Inventa una semana con deriva de datos que este monitor no vería. ¿Empeoraría el modelo?
 
-_(tu respuesta)_
+Podrían concentrarse los viajes en la madrugada manteniendo zonas de origen y distancias. Este monitor no observa la hora. El efecto depende de si el modelo estima bien los trayectos nocturnos. Revisaría el MAE por franja antes de concluir.
 
 ## Ejercicio 3: la deriva de tu proyecto
 
@@ -121,11 +125,11 @@ Agrega la sección **Deriva**: la tabla de la simulación, el umbral elegido y p
 
 **En tu proyecto, ¿qué deriva de datos es la más probable, y empeoraría tu modelo? ¿Y qué deriva conceptual?**
 
-_(tu respuesta)_
+Un feriado o un cambio de cobertura puede alterar el peso de los cantones de mayor volumen. Si solo cambia la mezcla, el error total puede subir porque estos cantones ya son más difíciles. Un evento que incremente la demanda futura de esos cantones sin un cambio visible en los conteos de entrada es un ejemplo de deriva conceptual. Probé los dos escenarios con la misma muestra local y el bosque de 60 árboles. [Resultados y comandos](../../psets/proyecto/docs/monitoreo.md#deriva).
 
 **Si tu alerta de deriva se enciende y tu métrica de desempeño no cambia, ¿qué haces?**
 
-_(tu respuesta)_
+Verifico el lote, la cobertura y el calendario y saco el error por grupo cuando se conocen las emergencias reales. Mantengo la versión si el cambio tiene una explicación, las métricas están dentro del criterio y Operaciones confirma que puede seguir usando la estimación.
 
 ## Antes de la próxima sesión
 
@@ -133,4 +137,6 @@ _(tu respuesta)_
 
 En las últimas cuatro sesiones construiste un servicio, un registro, métricas y alertas, con PSI, MAE, p95 y recall. ¿Qué cambia entre explicarle tu proyecto a otro científico de datos y a quien paga la factura? Escribe la primera oración que le dirías a cada uno.
 
-_(tu respuesta)_
+**Equipo de datos.** La validación temporal del modelo por cantón dio un MAE de 5,67 y penalicé las subestimaciones al doble.
+
+**Operaciones.** Probamos una estimación de la carga de emergencias con tres días de anticipación para apoyar la planificación por cantón.

@@ -1,0 +1,68 @@
+{
+  "id": "4dJCmeeOOu3RO2QTP3KSHh",
+  "flowId": "ingest_month",
+  "state": "SUCCESS",
+  "duration": "PT12.402611S",
+  "taskRuns": [
+    {
+      "taskId": "prepare",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "catalog",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "resolve_url",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "fail_if_not_published",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "download",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "if_xlsx",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "upload",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "load_bronze",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "count_bronze",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "fail_if_empty",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "log_result",
+      "state": "SUCCESS",
+      "attempts": 1
+    },
+    {
+      "taskId": "purge_files",
+      "state": "SUCCESS",
+      "attempts": 1
+    }
+  ]
+}

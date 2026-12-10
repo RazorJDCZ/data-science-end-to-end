@@ -108,6 +108,8 @@ Usa tu pipeline y la tabla de resultados de la sesión pasada. Esta vez no hay p
 
 Un notebook, al lado de tu `pipeline_proyecto.py`, que importe de ahí tu preparación y tu división, y entrene el mejor ensamblaje de la sesión pasada y una red neuronal simple (`MLPRegressor` o `MLPClassifier`), y registre para cada uno la métrica de prueba, los segundos de entrenamiento y, para la red, la cantidad de parámetros.
 
+[Notebook ejecutado](../../psets/proyecto/modelado/comparar_proyecto.ipynb) · [Comparación CSV](../../psets/proyecto/modelado/comparacion_proyecto.csv).
+
 ### Entregable 2: la prueba del LLM
 
 Elige 10 filas de tu conjunto de prueba y escribe un prompt con algunas filas de entrenamiento como ejemplos, como el de `prompt_llm.txt`. Pásalo a un LLM y registra su métrica sobre esas 10 filas, junto con la de tus dos modelos sobre las mismas 10. Si tu problema no se puede plantear así (por ejemplo, porque cada predicción necesita una historia larga), explica por qué; eso también es una respuesta.
@@ -118,8 +120,8 @@ Una tabla con las tres opciones (métrica, costo, explicabilidad) y un párrafo 
 
 | Opción | MAE prueba completa | MAE en las mismas 10 filas | Entrenamiento | Costo estimado para 10.000 | Explicabilidad |
 |---|---:|---:|---:|---:|---|
-| Bosque aleatorio | 5,1231 | 31,4083 | 36,395 s | 0 USD de API | Media; permite revisar importancias |
-| Red neuronal | 4,9613 | 18,1299 | 37,607 s; 15.105 parámetros | 0 USD de API | Baja |
+| Bosque aleatorio | 5,1231 | 31,4083 | 48,832 s | 0 USD de API | Media; permite revisar importancias |
+| Red neuronal | 4,9613 | 18,1299 | 11,396 s; 15.105 parámetros | 0 USD de API | Baja |
 | LLM | No medido | 26,1000 | No se entrenó localmente | 0,4174 USD | Puede dar texto, pero no garantiza fidelidad |
 
 Usaría el bosque aleatorio. Su MAE completo es solo 0,1618 mayor que el de la red, pero es más sencillo de explicar, siempre produce lo mismo con el mismo modelo y no cobra por cada consulta. No escogería según las 10 filas porque esa muestra salió difícil y cambió mucho el orden de los modelos. El LLM quedó sin evaluación completa y agrega costo y variación innecesarios para predecir un conteo tabular.

@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 7, Sesión 1: Laboratorio Integrador I, pipeline de datos de un proyecto de principio a fin
 
 > Objetivo de la sesión: integrar contenedores, infraestructura como código, orquestación, warehouse y procesamiento batch/streaming en el pipeline de datos de tu proyecto propio, sin exposición nueva de conceptos.
@@ -42,69 +44,69 @@ Cada etapa debe entregar exactamente lo que la siguiente espera recibir, no una 
 Marca cada casilla solo después de correr el comando real, no antes.
 
 **Etapa 1, contenedor:**
-- [ ] `docker build -t <tu-imagen> .` termina sin error
-- [ ] `docker run` (con tu volumen si tu proyecto lee o escribe datos) produce el mismo resultado que correr el script sin Docker
+- [x] `docker build -t <tu-imagen> .` termina sin error
+- [x] `docker run` (con tu volumen si tu proyecto lee o escribe datos) produce el mismo resultado que correr el script sin Docker
 
 _Respuesta: ¿coincidió el resultado del contenedor con el resultado sin Docker? Si no, ¿qué diferencia encontraste?_
 
-_(tu respuesta)_
+Construí `curso-ecu911-ingesta:local`. En Docker y Python local la ingesta imprimió el mismo SHA-256 `bf60018cbf23616e3a58ecfaefeda23b5c3fcf36d87e7392779dafc6b60acf04`.
 
 **Etapa 2, infraestructura:**
-- [ ] `docker compose up -d` (o `terraform apply`) levanta tu base de datos sin error
-- [ ] el contenedor de ingesta de tu proyecto se conecta usando el nombre del servicio, no `localhost`
+- [x] `docker compose up -d` (o `terraform apply`) levanta tu base de datos sin error
+- [x] el contenedor de ingesta de tu proyecto se conecta usando el nombre del servicio, no `localhost`
 
 _Respuesta: ¿qué le pasó a tu ingesta en el primer intento de conexión, antes del reintento?_
 
-_(tu respuesta)_
+El servicio `postgres` pasó su healthcheck y la ingesta lo alcanzó por nombre en la red de Compose. Consulté 40.992 filas en Postgres.
 
 **Etapa 3, orquestación:**
-- [ ] tu flow de Kestra ejecuta sin error, con el tag de imagen actual de la Etapa 1
-- [ ] si forzaste una falla, el reintento configurado la resolvió
+- [x] tu flow de Kestra ejecuta sin error, con el tag de imagen actual de la Etapa 1
+- Si se fuerza una falla: la práctica de ingesta inestable recuperó el error en el segundo intento. La corrida de la OBT pasó en el primer intento.
 
 _Respuesta: si reconstruiste tu imagen de Docker después de crear el flow, ¿tuviste que actualizar algo en el flow para que usara la versión nueva?_
 
-_(tu respuesta)_
+El flow `proyecto.ecu911.ingesta_ecu911` pasó con la imagen del laboratorio. El registro dio 40.992 filas y guardó las salidas de limpieza y warehouse. [Evidencia de Kestra](../semana-04-sesion-01/evidencia_kestra.json).
 
 **Etapa 4, calidad:**
-- [ ] cada decisión de limpieza de tu notebook de diagnóstico está en tu script de limpieza, y el script corre de principio a fin con `python3`, sin abrir el notebook
-- [ ] tu script de limpieza corre sobre el archivo real acumulado por tu pipeline orquestado, no sobre el dataset de ejemplo de esa sesión
-- [ ] el archivo limpio que produce es el que vas a cargar en la Etapa 5, con el mismo nombre y ruta que usa el script de esa etapa
+- [x] cada decisión de limpieza de tu notebook de diagnóstico está en tu script de limpieza, y el script corre de principio a fin con `python3`, sin abrir el notebook
+- [x] tu script de limpieza corre sobre el archivo real acumulado por tu pipeline orquestado, no sobre el dataset de ejemplo de esa sesión
+- [x] el archivo limpio que produce es el que vas a cargar en la Etapa 5, con el mismo nombre y ruta que usa el script de esa etapa
 
 _Respuesta: ¿cuántos duplicados o valores mal tipados encontraste esta vez, corriendo contra tu histórico ya acumulado?_
 
-_(tu respuesta)_
+El script `calidad/limpiar.py` leyó `data/raw/emergencias.csv` y escribió `data/processed/emergencias.csv`. Conservó 40.992 filas y 1.642.741 emergencias, con 672 etiquetas t+3 faltantes preservadas.
 
 **Etapa 5, warehouse:**
-- [ ] tu script de carga apunta al archivo LIMPIO (Etapa 4), no al crudo
-- [ ] la cuenta de filas en el warehouse coincide con la cuenta de filas de tu archivo limpio
+- [x] tu script de carga apunta al archivo LIMPIO (Etapa 4), no al crudo
+- [x] la cuenta de filas en el warehouse coincide con la cuenta de filas de tu archivo limpio
 
 _Respuesta: ¿coincidieron las dos cuentas? Si no, ¿en qué paso se perdieron o se duplicaron filas?_
 
-_(tu respuesta)_
+Cargué el archivo limpio a `warehouse/emergencias.duckdb`. El `COUNT(*)` devolvió 40.992 filas, igual que el CSV de entrada.
 
 **Etapa 6, modelado con dbt:**
-- [ ] `dbt debug --profiles-dir .` confirma la conexión al mismo archivo `.duckdb` de la Etapa 5
-- [ ] `dbt run --profiles-dir .` y `dbt test --profiles-dir .` terminan sin error
+- [x] `dbt debug --profiles-dir .` confirma la conexión al mismo archivo `.duckdb` de la Etapa 5
+- [x] `dbt run --profiles-dir .` y `dbt test --profiles-dir .` terminan sin error
 
 _Respuesta: ¿qué ruta tenía tu `profiles.yml`, y era relativa a la carpeta desde donde corriste el comando?_
 
-_(tu respuesta)_
+`dbt build` abrió el mismo warehouse. Construyó staging, intermedia y mart. Tres pruebas pasaron, incluidas unicidad y presencia de la clave cantón-día.
 
 **Etapa 7, batch con Spark:**
-- [ ] tu job de Spark lee el mismo archivo limpio de la Etapa 4
-- [ ] el resultado agregado coincide con el que ya conocías de dbt o de pandas sobre el mismo dato
+- [x] tu job de Spark lee el mismo archivo limpio de la Etapa 4
+- [x] el resultado agregado coincide con el que ya conocías de dbt o de pandas sobre el mismo dato
 
 _Respuesta: ¿coincidió el número? Si no coincidió, ¿la diferencia viene de un archivo de entrada distinto, o de una transformación distinta?_
 
-_(tu respuesta)_
+El job Spark leyó el mismo CSV limpio. Su mapa de totales por provincia coincidió con el mart de dbt y con la suma independiente de las filas del CSV.
 
 **Etapa 8, streaming (opcional):**
-- [ ] si tu proyecto justifica reaccionar en tiempo real, tu productor y consumidor corren contra el broker de Redpanda de la Semana 6, Sesión 2
-- [ ] si tu proyecto no lo justifica, escribiste por qué no (repite el criterio de la Semana 6, Sesión 2: ¿la decisión pierde valor con datos de horas de antigüedad?)
+- Si se justifica tiempo real: la prueba de productor y consumidor pasó en Redpanda. La planificación del proyecto sigue por lotes.
+- [x] si tu proyecto no lo justifica, escribiste por qué no (repite el criterio de la Semana 6, Sesión 2: ¿la decisión pierde valor con datos de horas de antigüedad?)
 
 _Respuesta:_
 
-_(tu respuesta)_
+Para planificar a tres días, un lote diario es suficiente. Probé el evento representativo por Redpanda en la semana 6.2 y recibí el cierre de Cuenca de 445 emergencias. Es una demostración separada de la cadena batch.
 
 ## Antes de la próxima sesión
 

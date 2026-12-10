@@ -1,0 +1,4 @@
+segunda_carga_estado=SUCCESS
+bronze_2026_08_antes=280867
+bronze_2026_08_despues=280867
+sin_duplicacion=True

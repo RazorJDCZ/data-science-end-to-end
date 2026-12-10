@@ -1,0 +1,38 @@
+{
+  "contexto": "primera ejecución contra PSET2_DB preexistente",
+  "resultado": "FAILED por incompatibilidad con el esquema del pset anterior",
+  "ingest_execution": "1hWvL8TrsnRdGfB5A09bk5",
+  "load_bronze": {
+    "state": "FAILED",
+    "attempts": 3,
+    "histories": [
+      {
+        "state": "FAILED",
+        "date": "2026-10-03T22:33:51.978498Z"
+      },
+      {
+        "state": "RETRYING",
+        "date": "2026-10-03T22:33:52.026782Z"
+      },
+      {
+        "state": "FAILED",
+        "date": "2026-10-03T22:34:24.200775Z"
+      },
+      {
+        "state": "RETRYING",
+        "date": "2026-10-03T22:34:24.241762Z"
+      },
+      {
+        "state": "FAILED",
+        "date": "2026-10-03T22:34:57.715304Z"
+      }
+    ],
+    "error": "net.snowflake.client.api.exception.SnowflakeSQLException: JavaScript execution error: Uncaught Execution of multiple statements failed on statement \"DELETE FROM BRONZE.EMERGENCIAS...\" (at line 3, position 0). SQL compilation error: error line 1 at position 41 invalid identifier '_PERIODO' in SYSTEM$MULTISTMT at '    throw `Execution of multiple statements failed on statement {0} (at line {1}, position {2}).`.replace('{1}', LINES[i])' position 4 stackstrace: "
+  },
+  "dbt_freshness": {
+    "execution": "1aTrPRsXp9nXHyR8tG51ob",
+    "state": "FAILED",
+    "error": "[Date: 2026-10-03T22:35:08.812151Z] [Thread: MainThread] [Type: RunResultError]   Database Error in source emergencias_raw (models/silver/_sources.yml)   000904 (42000): SQL compilation error: error line 2 at position 10   invalid identifier '_CARGADO_EN' "
+  },
+  "resolucion": "se creó PSET2_FINAL_DB aislada usando las mismas credenciales; no se modificaron tablas ni datos permanentes de PSET2_DB y se retiró el archivo temporal del stage"
+}

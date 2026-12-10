@@ -1,0 +1,30 @@
+id: ingesta_ecu911
+namespace: proyecto.ecu911
+tasks:
+  - id: generar_lote
+    type: io.kestra.plugin.scripts.shell.Commands
+    containerImage: curso-ecu911-ingesta:local
+    taskRunner:
+      type: io.kestra.plugin.scripts.runner.docker.Docker
+      pullPolicy: NEVER
+    namespaceFiles:
+      enabled: true
+      include:
+        - obt_emergencias_muestra_6_meses.csv
+    retry:
+      type: constant
+      maxAttempts: 2
+      interval: PT15S
+    commands:
+      - echo "Procesando {{ trigger.date ?? execution.startDate }}"
+      - python /app/ingesta/ingestar.py --entrada obt_emergencias_muestra_6_meses.csv --salida emergencias_raw.csv
+      - python /app/calidad/limpiar.py --entrada emergencias_raw.csv --salida emergencias_limpias.csv
+      - python /app/warehouse/construir_warehouse.py --entrada emergencias_limpias.csv --base emergencias.duckdb
+    outputFiles:
+      - emergencias_limpias.csv
+      - emergencias.duckdb
+triggers:
+  - id: cierre_diario
+    type: io.kestra.plugin.core.trigger.Schedule
+    cron: "0 6 * * *"
+    timezone: America/Guayaquil

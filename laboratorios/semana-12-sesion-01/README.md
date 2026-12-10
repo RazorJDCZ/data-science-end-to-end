@@ -193,12 +193,7 @@ usuario en ese instante.
 
 **Rompe a propósito una de tus pruebas (cambia un valor esperado), haz push y mira qué pasa en GitHub. Después arréglala. ¿Qué te dijo GitHub, y dónde lo viste?**
 
-Hice la comprobación de forma local antes de subir: cambié el valor esperado
-del `lag_4d` de 10 a 11 y pytest mostró `1 failed`, indicando la línea del
-`assert` y que el valor real era 10. Después restauré el valor correcto y las
-cuatro pruebas volvieron a pasar. No subí deliberadamente el código roto a la
-rama principal para no dejar el fork en un estado incorrecto; el mismo fallo
-aparecería en la sección **Actions**, dentro del paso que corre pytest.
+En la rama de evidencia `evidencia/semana-12-ci` cambié el valor esperado de `lag_4d` de 10 a 11. En **Actions → pruebas → Correr las pruebas de psets/proyecto** apareció `assert 10.0 == 11`, con una prueba fallida y nueve aprobadas. Restauré la aserción con un revert en esa rama y Actions quedó en verde. [Fallo controlado](https://github.com/RazorJDCZ/data-science-end-to-end/actions/runs/48630799827) · [Restauración verificada](https://github.com/RazorJDCZ/data-science-end-to-end/actions/runs/48631580410).
 
 ## Antes de la próxima sesión
 

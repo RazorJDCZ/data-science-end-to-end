@@ -14,27 +14,29 @@ import pandas as pd
 from pyspark.sql import SparkSession
 from pyspark.sql import functions as F
 
-spark = SparkSession.builder.appName("costo-de-envios").master("local[*]").getOrCreate()
+spark = SparkSession.builder.appName("costo-de-envios").master("local[2]").config("spark.sql.shuffle.partitions", "2").getOrCreate()
 spark.sparkContext.setLogLevel("ERROR")
 
 envios = spark.read.csv("envios.csv", header=True, inferSchema=True)
 
 print("Paso 1: filtrar")
 # TODO 1: quedate solo con los envios en estado entregado.
-entregados = envios
+entregados = envios.filter(F.col("estado") == "entregado")
 print(f"Envios entregados: {entregados.count()}")
 
 print()
 print("Paso 2: una columna calculada")
 # TODO 2: agrega la columna costo = peso_kg * tarifa_por_kg.
-con_costo = entregados
+con_costo = entregados.withColumn("costo", F.col("peso_kg") * F.col("tarifa_por_kg"))
 con_costo.show(3)
 
 print()
 print("Paso 3: agregar por ciudad")
 # TODO 3: numero de envios (numero_envios) y costo total (costo_total)
 # por ciudad.
-resumen = con_costo
+resumen = con_costo.groupBy("ciudad").agg(
+    F.count("*").alias("numero_envios"), F.sum("costo").alias("costo_total")
+).orderBy(F.desc("costo_total"))
 resumen.show()
 
 print()
@@ -43,13 +45,15 @@ print("Paso 4: guardar el resultado")
 # resumen_envios, reemplazandola si ya existe.
 
 print()
+resumen.write.mode("overwrite").option("header", True).csv("resumen_envios")
 print("Paso 5: el mismo total con pandas")
 total_spark = None
 if "costo_total" in resumen.columns:
     total_spark = resumen.agg(F.sum("costo_total")).first()[0]
 # TODO 5: calcula con pandas, desde envios.csv, el costo total de los
 # envios entregados.
-total_pandas = None
+datos = pd.read_csv("envios.csv").query("estado == 'entregado'")
+total_pandas = (datos["peso_kg"] * datos["tarifa_por_kg"]).sum()
 print(f"Total con Spark: {total_spark} | total con pandas: {total_pandas}")
 
 

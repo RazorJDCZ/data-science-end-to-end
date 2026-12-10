@@ -1,0 +1,9 @@
+database=PSET2_FINAL_DB
+bronze_filas=280867
+silver_filas=280867
+silver_validas=280835
+gold_filas=6944
+gold_emergencias=280835
+obt_filas=6944
+obt_emergencias=280835
+obt_ultima_fecha=2026-08-31

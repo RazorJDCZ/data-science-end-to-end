@@ -1,0 +1,13 @@
+{
+  "id": "4ufw80ylTJ6l5Gl0NhnZ3C",
+  "flowId": "run_all",
+  "inputs": {
+    "desde": "2021-07",
+    "hasta": "2026-08",
+    "setup": false
+  },
+  "database": "PSET2_FINAL_DB",
+  "state": "CREATED",
+  "startDate": "2026-10-03T22:47:57.868965250Z",
+  "url": "http://localhost:8080/ui/main/executions/ecu911/run_all/4ufw80ylTJ6l5Gl0NhnZ3C"
+}

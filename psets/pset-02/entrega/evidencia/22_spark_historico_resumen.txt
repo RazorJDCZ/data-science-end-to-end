@@ -1,0 +1,11 @@
+2026-10-03T22:52:46.4006610Z [INFO] [leer] hecho=422,912 filas, suma=17,678,093 | dim_canton=224 | dim_fecha=2,191
+2026-10-03T22:53:22.7435190Z [INFO] [validar] OK    filas OBT = filas hecho (422,912 vs 422,912)
+2026-10-03T22:53:22.7436050Z [INFO] [validar] OK    sin duplicados: claves distintas = filas (422,912)
+2026-10-03T22:53:22.7436470Z [INFO] [validar] OK    suma n_emergencias igual (17,678,093 vs 17,678,093)
+2026-10-03T22:53:22.7436590Z [INFO] [validar] OK    todas las filas encontraron su cantón (sin match: 0)
+2026-10-03T22:53:22.7436660Z [INFO] [validar] OK    todas las filas encontraron su fecha (sin match: 0)
+2026-10-03T22:53:22.7436730Z [INFO] [validar] OK    es_feriado_t3 sin nulos (nulos: 0; dim_fecha llega a 2026-12-31, se necesita hasta 2026-08-31 + 7 días)
+2026-10-03T22:53:22.7436810Z [INFO] [validar] OK    es_feriado_t7 sin nulos (nulos: 0; dim_fecha llega a 2026-12-31, se necesita hasta 2026-08-31 + 7 días)
+2026-10-03T22:54:27.5502460Z [INFO] [escribir] OBT.OBT_EMERGENCIAS_CANTON_DIA = 422,912 filas
+2026-10-03T22:54:27.5507630Z [INFO] OBT OK
+2026-10-03T22:54:28.6977860Z [DEBUG] Command succeed with exit code 0

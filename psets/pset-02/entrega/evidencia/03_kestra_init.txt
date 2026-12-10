@@ -1,0 +1,12 @@
+kestra-init-1  | Esperando a que la API de Kestra responda en http://kestra:8080 ...
+kestra-init-1  | Kestra responde.
+kestra-init-1  | OK         /kestra/flows/ecu911_dbt_build.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_ingest_month.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_ingest_scheduled.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_run_all.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_snowflake_setup.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_spark_obt.yml
+kestra-init-1  | OK         /kestra/flows/ecu911_transform.yml
+kestra-init-1  | Todos los flows desplegados.
+kestra-init-1  | Proyecto dbt subido a namespace files: 26 archivos.
+kestra-init-1  | Jobs de Spark subidos a namespace files.

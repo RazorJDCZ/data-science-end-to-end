@@ -1,0 +1,45 @@
+{
+  "database": "PSET2_FINAL_DB",
+  "range": "2021-07..2026-08",
+  "run_all": {
+    "id": "4ufw80ylTJ6l5Gl0NhnZ3C",
+    "state": "SUCCESS",
+    "duration": "PT6M33.685655S",
+    "months_total": 62,
+    "months_success": 62,
+    "months_warning": 0,
+    "months_failed": 0
+  },
+  "dbt_build": {
+    "id": "4jLWUZJchFlipoZ39hwR83",
+    "state": "SUCCESS",
+    "duration": "PT40.535185S",
+    "exitCode": 0,
+    "nodes": 39,
+    "models": 4,
+    "tests": 33,
+    "seeds": 2,
+    "failed": 0
+  },
+  "spark_obt": {
+    "id": "2jJcGU5ICd5Az2sd8SRVZ7",
+    "state": "SUCCESS",
+    "duration": "PT2M48.641334S",
+    "exitCode": 0
+  },
+  "transform": {
+    "id": "2LCHrk5ufY3ggxbQKl3rNF",
+    "state": "SUCCESS",
+    "duration": "PT3M31.809183S",
+    "reconciliacion": {
+      "OBT_FILAS": 422912,
+      "GOLD_FILAS": 422912,
+      "BRONZE_FILAS": 17680253,
+      "SILVER_FILAS": 17680253,
+      "SILVER_VALIDAS": 17678093,
+      "OBT_EMERGENCIAS": 17678093,
+      "GOLD_EMERGENCIAS": 17678093,
+      "OBT_ULTIMA_FECHA": "2026-08-31"
+    }
+  }
+}

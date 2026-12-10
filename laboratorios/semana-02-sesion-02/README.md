@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 2, Sesión 2: Diseño de proyectos, viabilidad, riesgos y gestión de expectativas
 
 > Objetivo de la sesión: evaluar la viabilidad técnica y de negocio de tu proyecto propio, e identificar al menos dos riesgos que podrían invalidar tus supuestos, antes de invertir en su desarrollo.
@@ -12,11 +14,11 @@ Antes de la sesión, responde por tu cuenta a partir de la lectura previa:
 
 **¿Qué es el ORA Score y qué dos probabilidades combina?**
 
-_(tu respuesta)_
+Es una evaluación estructurada de la probabilidad de éxito. Combina la probabilidad de que la solución funcione técnicamente y la de que aporte valor en su contexto de uso.
 
 **¿Por qué evaluar solo la viabilidad técnica no alcanza para aprobar un proyecto?**
 
-_(tu respuesta)_
+Un modelo preciso puede quedar sin uso si el resultado llega tarde, nadie tiene capacidad para actuar o el cambio no compensa sus costos.
 
 ## Ejercicio 1: un filtro de spam
 
@@ -24,15 +26,15 @@ Enunciado: un servicio de correo quiere reducir el spam que llega a la bandeja d
 
 **Respuesta 1, antes de ver la solución:** con lo que sabes de viabilidad técnica y de negocio, ¿qué predicción y qué datos usarías aquí?
 
-_(tu respuesta)_
+Probabilidad de que un correo entrante sea spam. Usaría señales de remitente y contenido disponibles al ingresar, más reportes o revisiones como etiquetas.
 
 **Respuesta 2:** aunque este proyecto parece sencillo y viable, ¿qué riesgo le pondrías?
 
-_(tu respuesta)_
+Una campaña nueva puede cambiar los patrones. También hay riesgo de bloquear correos urgentes legítimos, que deben poder recuperarse.
 
 **La formulación completa, tal como la resuelvo yo:**
 
-_(anota aquí la viabilidad técnica, la viabilidad de negocio y los dos riesgos, mientras se revisan en clase)_
+Técnica: hay ejemplos y el resultado puede medirse con precisión y recall. Negocio: ayuda si reduce tiempo de revisión y mantiene baja la pérdida de correo legítimo. Riesgos: adaptación de atacantes y etiquetas sesgadas por lo que hoy denuncian los usuarios.
 
 ## Ejercicio 2: una cadena de clínicas dentales
 
@@ -40,33 +42,33 @@ Enunciado: una cadena de clínicas dentales quiere que un sistema recomiende aut
 
 **Respuesta 1, antes de ver la solución:** comparado con el filtro de spam del Ejercicio 1, ¿qué esperas que sea más difícil de conseguir en este caso?
 
-_(tu respuesta)_
+Datos clínicos autorizados, comparables y con seguimiento para saber qué tratamientos produjeron buenos resultados. El sistema necesita conocer contraindicaciones y consentimiento.
 
 **Respuesta 2:** ¿qué podría salir mal con la forma en que se entrenó este sistema, si solo se probó en una sucursal?
 
-_(tu respuesta)_
+Una sucursal puede tener otra población, equipos, profesionales o protocolos. El desempeño interno puede ocultar errores en otras sedes.
 
 **La formulación completa, tal como la resuelvo yo:**
 
-_(anota aquí la viabilidad técnica, la viabilidad de negocio y los dos riesgos, mientras se revisan en clase)_
+Técnica: empezaría por una ayuda a la revisión con validación por sede y por fecha. Negocio: solo con supervisión odontológica, permisos y trazabilidad. Riesgos: recomendaciones fuera de protocolo y pacientes de otras sedes subrepresentados.
 
 ## Durante la discusión socrática: el caso IBM Watson for Oncology y Stitch Fix
 
 **Pregunta de apertura:** ¿a cuál de los dos casos (Watson o Stitch Fix) se parece más el riesgo de generalización que identificaste en el Ejercicio 2?
 
-_(tu respuesta)_
+Watson se parece más por la diferencia entre pruebas controladas y pacientes o prácticas reales. Stitch Fix también recuerda que la acción humana y la retroalimentación importan.
 
 **Tu voto** (A, B, C o D):
 
-_(tu voto)_
+El material no incluye las opciones del voto. Mi análisis compara los casos por el efecto de validar fuera del entorno original.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+Validaría por clínica y por período, con revisión profesional de recomendaciones que puedan ocasionar daño.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+Queda el contraste en clase. En mi análisis individual, un buen promedio no sustituye una validación por sede.
 
 ## Ejercicio 3: tu propio proyecto
 
@@ -80,19 +82,21 @@ Hazle a tu compañero, sobre su proyecto, exactamente esta pregunta, y anota lo 
 
 Respuesta de tu compañero sobre tu proyecto:
 
-_(anota aquí, con la mayor especificidad posible: qué supuesto se rompió, no una razón genérica)_
+Premortem individual: el cierre llega incompleto y la guardia recibe predicciones cuando ya cerró los turnos. También puede fallar si el tablero da alertas sin un responsable que pueda autorizar refuerzos.
 
 ### Paso 2: Canvas de Viabilidad y Riesgos (6 minutos, individual)
 
 Llena la plantilla completa: [`plantilla-canvas-viabilidad-riesgos.md`](./plantilla-canvas-viabilidad-riesgos.md). Copia el archivo con el nombre `canvas-<tu-nombre>.md` en esta misma carpeta antes de llenarlo. Si tu profesor pidió usar el tablero de Miro del curso en vez de este archivo, llena ahí las mismas siete secciones.
 
-Incluye al menos dos riesgos, cada uno con el supuesto concreto que rompe (no una descripción genérica). Usa la respuesta del premortem del Paso 1 como punto de partida.
+Incluye al menos dos riesgos, cada uno con el supuesto concreto que rompe (no una descripción genérica).
+
+**Entregable:** [Canvas de viabilidad y riesgos del ECU 911](canvas-juan-diego-cadena.md). Usa la respuesta del premortem del Paso 1 como punto de partida.
 
 ### Paso 3: intercambio final (3 minutos)
 
 Intercambia tu canvas con tu pareja. Anota una pregunta o una duda sobre el suyo:
 
-_(tu pregunta)_
+Pregunta para el intercambio: ¿quién toma la decisión con la predicción y qué recursos tiene para actuar si la señal es correcta?
 
 ## Antes de la próxima sesión
 
@@ -100,4 +104,4 @@ El Canvas que llenaste hoy es la base directa del **PSet 1: Propuesta del proyec
 
 Pregunta: si tu proyecto es viable y ya conoces sus riesgos principales, ¿por qué un notebook que funciona perfecto en mi laptop podría fallar por completo en la tuya?
 
-_(tu respuesta)_
+Puede tener otras versiones de Python, dependencias del sistema, ruta de archivos o codificación. Un entorno definido y un comando de arranque reproducible reducen esas diferencias.

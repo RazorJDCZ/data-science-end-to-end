@@ -146,11 +146,11 @@ texto_prompt = (
     "Abajo hay 30 ejemplos y 10 filas sin respuesta. Responde solamente con "
     "10 numeros no negativos, uno por linea y en el mismo orden.\n\n"
     "Ejemplos con respuesta:\n"
-    + filas_ejemplo.to_csv(index=False)
+    + filas_ejemplo.to_csv(index=False, lineterminator="\n")
     + "\nFilas sin respuesta:\n"
-    + muestra[LEGIBLES].to_csv(index=False)
+    + muestra[LEGIBLES].to_csv(index=False, lineterminator="\n")
 )
-RUTA_PROMPT.write_text(texto_prompt, encoding="utf-8")
+RUTA_PROMPT.write_text(texto_prompt, encoding="utf-8", newline="\n")
 
 predicciones_llm = None
 mae_llm = None

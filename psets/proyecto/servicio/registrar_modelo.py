@@ -28,12 +28,8 @@ def costo_subestimacion(y_real, y_estimado):
     return float(((diferencias.clip(min=0) * 2) + (-diferencias).clip(min=0)).mean())
 
 
-def registrar_modelo(n_estimadores=60):
-    mlflow.set_tracking_uri(TRACKING_URI)
-    mlflow.set_experiment("proyecto-emergencias-registro")
-    X_ent, X_prueba, y_ent, y_prueba = cargar_y_dividir()
-
-    modelo = Pipeline([
+def construir_modelo(n_estimadores=60):
+    return Pipeline([
         ("preparar", construir_preparacion()),
         ("modelo", RandomForestRegressor(
             n_estimators=n_estimadores,
@@ -43,6 +39,13 @@ def registrar_modelo(n_estimadores=60):
             n_jobs=1,
         )),
     ])
+
+
+def registrar_modelo(n_estimadores=60):
+    mlflow.set_tracking_uri(TRACKING_URI)
+    mlflow.set_experiment("proyecto-emergencias-registro")
+    X_ent, X_prueba, y_ent, y_prueba = cargar_y_dividir()
+    modelo = construir_modelo(n_estimadores)
     modelo.fit(X_ent, y_ent)
     estimaciones = modelo.predict(X_prueba)
     mae = float(mean_absolute_error(y_prueba, estimaciones))

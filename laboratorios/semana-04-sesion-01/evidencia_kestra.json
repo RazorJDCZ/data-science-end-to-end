@@ -1,0 +1,61 @@
+{
+  "proyecto": {
+    "id": "6bgKFmSdOEgiPs0OsMXarD",
+    "estado": "SUCCESS",
+    "intentos": 1,
+    "fecha_logica": null,
+    "mensajes": [
+      "SHA256: bf60018cbf23616e3a58ecfaefeda23b5c3fcf36d87e7392779dafc6b60acf04",
+      "Filas cargadas: 40992",
+      "Captured 2 output file(s)."
+    ]
+  },
+  "ingesta": {
+    "id": "2zrhrQWD8jCCKTft66y571",
+    "estado": "SUCCESS",
+    "intentos": 2,
+    "fecha_logica": null,
+    "mensajes": [
+      "Día de ejecución 2026-12-10",
+      "Error de conexion simulado: la fuente de datos no respondio",
+      "Día de ejecución 2026-12-10"
+    ]
+  },
+  "clima": [
+    {
+      "id": "2xPOpPCu5LfxqTdNiOr3XY",
+      "estado": "SUCCESS",
+      "intentos": 1,
+      "fecha_logica": "2026-11-30T07:00:00.000000-05:00",
+      "mensajes": []
+    },
+    {
+      "id": "5gH4xjxB6E3uzkXVThfp5v",
+      "estado": "SUCCESS",
+      "intentos": 1,
+      "fecha_logica": "2026-11-23T07:00:00.000000-05:00",
+      "mensajes": []
+    },
+    {
+      "id": "6n6p0vvurzmATat0Y3ZWAo",
+      "estado": "SUCCESS",
+      "intentos": 3,
+      "fecha_logica": "2026-12-07T07:00:00.000000-05:00",
+      "mensajes": [
+        "Error de conexion simulado: la estacion no respondio para 2026-12-07",
+        "Error de conexion simulado: la estacion no respondio para 2026-12-07"
+      ]
+    }
+  ],
+  "ingesta_backfill": [
+    {
+      "id": "58ER4VNtuhHID69Cy1GRna",
+      "estado": "SUCCESS",
+      "intentos": 1,
+      "fecha_logica": "2026-12-09T06:00:00.000000-05:00",
+      "mensajes": [
+        "Día de ejecución 2026-12-09"
+      ]
+    }
+  ]
+}

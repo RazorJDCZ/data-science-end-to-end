@@ -1,0 +1,95 @@
+ Image ecu911-dbt:1.9.0 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 592B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 595B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.11-slim-bookworm
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/5] FROM docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb
+#5 resolve docker.io/library/python:3.11-slim-bookworm@sha256:2333bd330d12de02514770b3585cad313644316047cdee24a7acfdece6de6efb 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 37B done
+#6 DONE 0.0s
+
+#7 [2/5] RUN apt-get update     && apt-get install -y --no-install-recommends git ca-certificates     && rm -rf /var/lib/apt/lists/*
+#7 CACHED
+
+#8 [3/5] COPY requirements.txt /tmp/dbt-requirements.txt
+#8 CACHED
+
+#9 [4/5] RUN python -m pip install --no-cache-dir -r /tmp/dbt-requirements.txt     && python -m pip check
+#9 CACHED
+
+#10 [5/5] WORKDIR /usr/app/dbt
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:b4972d45ee6f334c49342bfb1612fdcda7954657851539abb416e71d4821852d done
+#11 exporting config sha256:1eda5edb2824659fcb1936caed867fa807b1bca1652cffa31c6277e20536c426 done
+#11 exporting attestation manifest sha256:9b131e04b47a680ee31d5ac736bd89f7dd5493ef73656557755ab14611c7ce8a 0.0s done
+#11 exporting manifest list sha256:9260ea5fe00910705f221f1627d6c922edf2003d1000a2b7c5bbed43355d3929
+#11 exporting manifest list sha256:9260ea5fe00910705f221f1627d6c922edf2003d1000a2b7c5bbed43355d3929 0.0s done
+#11 naming to docker.io/library/ecu911-dbt:1.9.0 done
+#11 unpacking to docker.io/library/ecu911-dbt:1.9.0 0.0s done
+#11 DONE 0.1s
+
+#12 resolving provenance for metadata file
+#12 DONE 0.0s
+ Image ecu911-dbt:1.9.0 Built 
+ Container pset2-dbt-run-399f859c5bdd Creating 
+ Container pset2-dbt-run-399f859c5bdd Created 
+[0m22:32:49  Running with dbt=1.9.0
+[0m22:32:49  dbt version: 1.9.0
+[0m22:32:49  python version: 3.11.17
+[0m22:32:49  python path: /usr/local/bin/python
+[0m22:32:49  os info: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.36
+[0m22:32:50  Using profiles dir at /usr/app/dbt
+[0m22:32:50  Using profiles.yml file at /usr/app/dbt/profiles.yml
+[0m22:32:50  Using dbt_project.yml file at /usr/app/dbt/dbt_project.yml
+[0m22:32:50  adapter type: snowflake
+[0m22:32:50  adapter version: 1.9.0
+[0m22:32:50  Configuration:
+[0m22:32:50    profiles.yml file [[32mOK found and valid[0m]
+[0m22:32:50    dbt_project.yml file [[32mOK found and valid[0m]
+[0m22:32:50  Required dependencies:
+[0m22:32:50   - git [[32mOK found[0m]
+
+[0m22:32:50  Connection:
+[0m22:32:50    account: [REDACTED]
+[0m22:32:50    user: [REDACTED]
+[0m22:32:50    database: PSET2_DB
+[0m22:32:50    warehouse: COMPUTE_WH
+[0m22:32:50    role: ACCOUNTADMIN
+[0m22:32:50    schema: SILVER
+[0m22:32:50    authenticator: None
+[0m22:32:50    oauth_client_id: None
+[0m22:32:50    query_tag: None
+[0m22:32:50    client_session_keep_alive: False
+[0m22:32:50    host: None
+[0m22:32:50    port: None
+[0m22:32:50    proxy_host: None
+[0m22:32:50    proxy_port: None
+[0m22:32:50    protocol: None
+[0m22:32:50    connect_retries: 3
+[0m22:32:50    connect_timeout: None
+[0m22:32:50    retry_on_database_errors: False
+[0m22:32:50    retry_all: False
+[0m22:32:50    insecure_mode: False
+[0m22:32:50    reuse_connections: True
+[0m22:32:50  Registered adapter: snowflake=1.9.0
+[0m22:32:53    Connection test: [[32mOK connection ok[0m]
+
+[0m22:32:53  [32mAll checks passed![0m
+

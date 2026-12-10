@@ -1,0 +1,6 @@
+modelo=GOLD.DIM_FECHA
+filas=2191
+fecha_min=2021-01-01
+fecha_max=2026-12-31
+regla_horizonte=max(fin_anio_actual, ultima_fecha_fuente+7_dias)
+estado_transform=SUCCESS

@@ -109,6 +109,8 @@ Un notebook, en la misma carpeta que tu `pipeline_proyecto.py` (`psets/proyecto/
 
 Una fila por modelo, con la métrica de tu proyecto en entrenamiento y en prueba, la brecha y los segundos de entrenamiento, escrita por el notebook. Antes de hacer commit, reinicia el kernel y corre todo: la tabla tiene que salir de una corrida completa, no de celdas corridas en momentos distintos.
 
+[Notebook ejecutado](../../psets/proyecto/modelado/modelos_proyecto.ipynb) · [Resultados CSV](../../psets/proyecto/modelado/resultados_proyecto.csv).
+
 ### Entregable 3: respuestas
 
 **¿Cuál es tu línea base, y por qué esa y no otra?**

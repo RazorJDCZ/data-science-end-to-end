@@ -1,0 +1,7 @@
+ecu911_laboratorio:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('ECU911_DUCKDB', '../emergencias.duckdb') }}"
+      threads: 1

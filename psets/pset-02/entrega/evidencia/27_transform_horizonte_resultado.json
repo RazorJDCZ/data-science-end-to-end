@@ -1,0 +1,30 @@
+{
+  "change": "dim_fecha con horizonte dinamico",
+  "transform": {
+    "id": "7FVUx3tihctCVEgEvxzUGg",
+    "state": "SUCCESS",
+    "duration": "PT3M32.494113S",
+    "reconciliacion": {
+      "OBT_FILAS": 422912,
+      "GOLD_FILAS": 422912,
+      "BRONZE_FILAS": 17680253,
+      "SILVER_FILAS": 17680253,
+      "SILVER_VALIDAS": 17678093,
+      "OBT_EMERGENCIAS": 17678093,
+      "GOLD_EMERGENCIAS": 17678093,
+      "OBT_ULTIMA_FECHA": "2026-08-31"
+    }
+  },
+  "dbt": {
+    "id": "1kNQCqxMTH5vEAKRj8ivCT",
+    "state": "SUCCESS",
+    "nodes": 39,
+    "tests": 33,
+    "failed": 0
+  },
+  "spark": {
+    "id": "7O4bk905KUcJG4fLERe1g0",
+    "state": "SUCCESS",
+    "exitCode": 0
+  }
+}

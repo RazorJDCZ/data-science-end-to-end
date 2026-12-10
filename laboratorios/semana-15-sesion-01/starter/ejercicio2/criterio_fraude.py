@@ -13,6 +13,8 @@ Despues de resolver, corre python comprobar.py hasta que los cinco pasos
 digan OK.
 """
 
+import argparse
+
 import numpy as np
 import pandas as pd
 
@@ -55,7 +57,7 @@ def resumen_semanal(pagos):
         falsas_alarmas=("falsa_alarma", "sum"),
         madura=("madura", "first"),
     )
-    resumen["recall"] = (1 - resumen["no_detectados"] / resumen["fraudes"]).round(3)
+    resumen["recall"] = 1 - resumen["no_detectados"] / resumen["fraudes"]
     resumen["costo"] = resumen["no_detectados"] * COSTO_FRAUDE_NO_DETECTADO + resumen["falsas_alarmas"] * COSTO_FALSA_ALARMA
     return resumen[["fraudes", "recall", "costo", "madura"]]
 
@@ -63,19 +65,15 @@ def resumen_semanal(pagos):
 def con_ajuste(resumen):
     """Agrega a una copia la columna booleana "ajustar"."""
     resumen = resumen.copy()
-    # TODO 1: ajustar es True en las semanas con recall menor que
-    # UMBRAL_AJUSTE.
-    resumen["ajustar"] = False
+    resumen["ajustar"] = resumen["recall"].lt(UMBRAL_AJUSTE)
     return resumen
 
 
 def con_retiro(resumen):
     """Agrega a una copia la columna booleana "retirar"."""
     resumen = resumen.copy()
-    # TODO 2: retirar es True cuando el costo estuvo en VECES_COSTO *
-    # COSTO_NORMAL o mas durante SEMANAS_SEGUIDAS semanas seguidas, contando
-    # la actual.
-    resumen["retirar"] = False
+    costo_minimo = resumen["costo"].rolling(SEMANAS_SEGUIDAS).min()
+    resumen["retirar"] = costo_minimo.ge(VECES_COSTO * COSTO_NORMAL)
     return resumen
 
 
@@ -89,19 +87,18 @@ def grupos_a_revisar(pagos):
     por_grupo = legitimos.groupby("origen_tarjeta").agg(
         pagos=("falsa_alarma", "size"),
         falsas_alarmas=("falsa_alarma", "mean"),
-    ).round(3)
+    )
     print(f"Antes del {INICIO_CAMBIO}, falsas alarmas entre los pagos legitimos: {total:.3f} del total")
-    # TODO 3: deja solo los grupos con al menos MINIMO_GRUPO pagos y con
-    # falsas_alarmas mayor que VECES_GRUPO * total.
-    return por_grupo
+    revisar = por_grupo["pagos"].ge(MINIMO_GRUPO) & por_grupo["falsas_alarmas"].gt(VECES_GRUPO * total)
+    return por_grupo.loc[revisar]
 
 
 def con_decision(resumen):
     """Agrega a una copia la columna "decision": "retirar", "ajustar" o
     "mantener", con el mismo orden que el Ejercicio 1."""
     resumen = resumen.copy()
-    # Retirar pesa mas que ajustar; si no hay ninguna de las dos, mantener.
-    resumen["decision"] = "mantener"
+    resumen["decision"] = np.where(resumen["retirar"], "retirar",
+                                   np.where(resumen["ajustar"], "ajustar", "mantener"))
     return resumen
 
 
@@ -110,15 +107,17 @@ def con_espera(resumen):
     fraudes todavia se estan confirmando, y su recall y su costo no son los
     definitivos."""
     resumen = resumen.copy()
-    # Las semanas con madura en False pasan a "esperar"; las demas conservan
-    # su decision.
+    resumen.loc[~resumen["madura"], "decision"] = "esperar"
     return resumen
 
 
 if __name__ == "__main__":
-    pagos = leer_pagos(pd.read_csv("predicciones_fraude.csv"), pd.read_csv("contracargos.csv"), pd.read_csv("tarjetas.csv"), HOY)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--hoy", default=HOY, help="Fecha de corte ISO (AAAA-MM-DD)")
+    hoy = parser.parse_args().hoy
+    pagos = leer_pagos(pd.read_csv("predicciones_fraude.csv"), pd.read_csv("contracargos.csv"), pd.read_csv("tarjetas.csv"), hoy)
     resumen = con_espera(con_decision(con_retiro(con_ajuste(resumen_semanal(pagos)))))
-    print(f"Al {HOY}:")
-    print(resumen.to_string())
+    print(f"Al {hoy}:")
+    print(resumen.round(3).to_string())
     print()
-    print(grupos_a_revisar(pagos).to_string())
+    print(grupos_a_revisar(pagos).round(3).to_string())

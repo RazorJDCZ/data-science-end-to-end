@@ -142,7 +142,7 @@ En el notebook nuevo, cada feature puede quedar en su propia celda junto con la 
 
 Debajo de cada feature: de qué hallazgo o conocimiento del dominio sale, qué evidencia muestra que aporta, y por qué existe en el momento de predecir. Si alguna es categórica, di qué codificación usarías según el modelo que planeas entrenar. Antes de hacer commit, reinicia el kernel y corre todo.
 
-**Ruta de tu notebook de features en tu fork:**
+**Ruta de tu notebook de features en tu fork:** [Notebook ejecutado](../../psets/proyecto/modelado/features_proyecto.ipynb).
 
 `lag_4d` sale del ciclo semanal encontrado en el EDA. En la muestra su correlación con el objetivo es 0,664 en Quito, 0,784 en Guayaquil y 0,797 en Cuenca; globalmente es 0,991. El dato ya existe al cierre de t y se conserva como variable numérica; cualquier escalado se ajusta solo con entrenamiento.
 

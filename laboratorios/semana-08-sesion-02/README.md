@@ -143,7 +143,7 @@ Comparé `obj_n_emergencias_t3` con las emergencias de t, t−7 y t−4. En Quit
 
 En el paso 5 del notebook, para cada hallazgo: una celda de código con el número o el gráfico que lo confirma, y debajo, en la celda de texto, qué encontraste y qué cambia en el modelo por su causa (una fila que quitas, una columna que no puedes usar, una variable que hay que transformar). Antes de hacer commit, reinicia el kernel y corre todo.
 
-**Ruta de tu notebook de exploración en tu fork:**
+**Ruta de tu notebook de exploración en tu fork:** [EDA ejecutado](../../psets/proyecto/modelado/explorar_proyecto.ipynb).
 
 Los 5.001 valores marcados por IQR pertenecen a 54 cantones, principalmente los de mayor volumen; no son errores que deban eliminarse. Quito y Guayaquil reúnen el 39,7% de todas las emergencias, mientras 36 cantones tienen una mediana de 2 o menos por día. **Cambio:** comparar cada cantón con su propia historia y reportar métricas por grupos de tamaño.
 

@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 4, Sesión 2: Calidad de datos, diagnóstico y limpieza de los datos
 
 > Objetivo de la sesión: diagnosticar problemas de calidad en el dataset de tu proyecto (duplicados, valores faltantes, inconsistencias de esquema) y justificar qué estrategia de limpieza aplica a cada uno.
@@ -18,17 +20,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿por qué un modelo puede entrenar sin ningún error y producir métricas razonables, aunque los datos de entrada tengan problemas serios de calidad?**
 
-_(tu respuesta)_
+Un dato puede tener tipo y rango aceptados por el entrenamiento y aun así estar duplicado, representar otra unidad o llegar demasiado tarde. El modelo ajusta los datos que recibe.
 
 **El artículo distingue varias dimensiones de calidad de datos. ¿Cuál te parece más difícil de detectar solo con un vistazo rápido al dataset, sin código?**
 
-_(tu respuesta)_
+Me cuesta detectar la exactitud a simple vista. Un conteo plausible puede corresponder al cantón equivocado. Hace falta un origen confiable para contrastarlo.
 
 ## Pregunta de apertura
 
 Tu modelo entrena sin ningún error, y las métricas se ven razonables. ¿Eso significa que los datos de entrada estaban bien?
 
-_(tu respuesta)_
+No basta con que entrene. Revisaría nulos, unicidad de la clave, tipos, rangos, cobertura y los cortes temporales antes de confiar en la métrica.
 
 ## Ejercicio 1: diagnóstico completo de un archivo de sensores
 
@@ -36,33 +38,33 @@ Notebook: [`starter/ejercicio1_diagnostico.ipynb`](./starter/ejercicio1_diagnost
 
 **Respuesta 1 (TODO 1), antes de ver la solución:** sin el TODO 1, el notebook dice que quedan 10 filas. Mirando el CSV, ¿cuántas esperas que queden después de quitar las filas repetidas, y con qué método de pandas las contarías antes de quitarlas?
 
-_(tu respuesta)_
+Esperaba 8 filas. `duplicated().sum()` cuenta las 2 repetidas completas y `drop_duplicates()` conserva una copia.
 
 **Respuesta 2 (TODO 2 y 3):** `isna()` va a contar 1 temperatura faltante. ¿Cuántas esperas después de convertir `temperatura` a número con `errors="coerce"`, y de dónde sale la diferencia?
 
-_(tu respuesta)_
+Hay 2 faltantes después. Uno ya estaba vacío y el otro venía escrito como un marcador de texto, que se convierte a NaN.
 
 **Respuesta 3 (TODO 4):** sin el TODO 4, el notebook convierte las fechas con `pd.to_datetime` sin indicar formato. ¿Qué fecha le asignó a S3 (`01/02/2026`) y a S8 (`03/02/2026`)? ¿Apareció algún error?
 
-_(tu respuesta)_
+Al interpretar mes primero, `01/02/2026` se lee como 2 de enero y `03/02/2026` como 2 de marzo. Es posible que ambas conversiones funcionen y queden ambiguas. Por eso explícito `%d/%m/%Y`.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota los números que no esperabas)_
+El notebook leyó 10 filas, quitó 2 duplicadas y guardó 8. En febrero quedaron normalizadas S3 y S8. Hubo 1 faltante previo y 2 después de convertir la temperatura.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+No hay alternativas del ConcepTest en el repositorio.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+La clave de negocio puede repetirse sin que todas las columnas coincidan. Antes de eliminar hay que determinar la versión válida.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+La discusión en pareja corresponde a la sesión presencial.
 
 ## Ejercicio 2: pedidos de una tienda
 
@@ -70,15 +72,15 @@ Solo o en pareja. Notebook: [`starter/ejercicio2_pedidos.ipynb`](./starter/ejerc
 
 **Respuesta 1:** la columna `monto` usa dos marcadores distintos para un dato que no existe. ¿Cuáles son, y cuántos de ellos contó `isna()` antes de convertir?
 
-_(tu respuesta)_
+Un campo vacío y un marcador de texto. Solo el vacío queda inicialmente con `isna()`. Después de convertir a número se detectan los dos.
 
 **Respuesta 2:** después de quitar los duplicados, el TODO 5 encuentra un `pedido_id` que todavía aparece dos veces. ¿Por qué `duplicated()` no lo marcó? ¿Qué necesitarías saber del negocio para decidir cuál de las dos filas conservar?
 
-_(tu respuesta)_
+El identificador se repite con una diferencia en otra columna. Buscaría la última actualización válida, su fuente o si representan dos líneas del mismo pedido.
 
 **Si terminas antes:** `cantidad` también tiene faltantes, pero `dtypes` la muestra como `float64` aunque todas sus cantidades son enteras. ¿Por qué?
 
-_(tu respuesta)_
+Con el tipo entero tradicional de NumPy, pandas sube a flotante para representar NaN. El tipo nullable `Int64` permite conservar enteros y NA.
 
 ## Ejercicio 3: diagnóstico del dataset de tu proyecto
 
@@ -100,7 +102,7 @@ Responde las preguntas de cada sección del notebook. Para cada problema encontr
 
 **Ruta de tu notebook de diagnóstico en tu fork:**
 
-_(tu respuesta)_
+[Diagnóstico ejecutado del ECU 911](../../psets/proyecto/calidad/diagnostico_proyecto.ipynb). Usé explícitamente la clave cantón-día, el formato ISO y los códigos como texto. Conservo los objetivos sin etiqueta y los nombres vacíos cuando no hubo feriado.
 
 ## Antes de la próxima sesión
 
@@ -108,4 +110,4 @@ Ya diagnosticaste los problemas de calidad de tu dataset.
 
 Pregunta: ¿cómo decides, con evidencia y no solo con intuición, qué variables de ese dataset ayudan a predecir lo que tu proyecto necesita predecir, y cuáles solo parecen ayudar?
 
-_(tu respuesta)_
+Compararía contra una línea base, mediría el cambio en una prueba posterior por fecha y comprobaría que la columna estuviera disponible en el momento de decidir.

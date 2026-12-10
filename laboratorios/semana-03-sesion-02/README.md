@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 3, Sesión 2: Infraestructura como código para un pipeline de datos
 
 > Objetivo de la sesión: levantar, con Docker Compose y con Terraform, la infraestructura de datos (Postgres y pgAdmin) que recibe un pipeline de ingesta, y explicar qué agrega Terraform sobre Docker Compose.
@@ -22,11 +24,11 @@ A partir de la lectura previa:
 
 **El artículo da un ejemplo: agregar una base de datos nueva por el método manual puede requerir un ticket al equipo de infraestructura y días de espera. ¿Qué reemplaza ese ticket y esa espera con infraestructura como código?**
 
-_(tu respuesta)_
+Una configuración versionada y revisable que el equipo puede aplicar con herramientas automatizadas, junto con permisos y registro de cambios.
 
 **Docker Compose ya describe el resultado final deseado en un archivo YAML declarativo. ¿Alcanza eso para llamarlo infraestructura como código completa, o falta algo? Anota tu intuición, la retomamos formalmente más adelante en la guía.**
 
-_(tu respuesta)_
+Compose describe servicios, redes y volúmenes. Terraform agrega un estado y un plan que permiten comparar infraestructura actual y deseada antes de aplicar.
 
 ## Paso 1: Postgres y pgAdmin con Docker Compose
 
@@ -63,11 +65,11 @@ pgAdmin queda en el puerto 8085, no en el 8080: ese puerto lo usa Kestra desde l
 
 **Respuesta 1, antes de correr `docker compose up`:** si quitáramos el bloque `volumes` de `pg-database` y detuviéramos los contenedores, ¿qué pasaría con los datos que hayamos cargado?
 
-_(tu respuesta)_
+Si solo detengo y arranco el mismo contenedor, su capa escribible puede seguir ahí. Si lo recreo o elimino su volumen no gestionado, no tengo una ruta explícita y estable para recuperar la base.
 
 **Respuesta 2:** dentro de pgAdmin, para conectarte a la base de datos, ¿qué valor va en el campo "Host": `localhost` o el nombre del servicio `pg-database`?
 
-_(tu respuesta)_
+`pg-database`, porque pgAdmin usa la red interna de Compose. En su contenedor `localhost` apuntaría a pgAdmin mismo.
 
 Levanta los dos servicios:
 
@@ -99,7 +101,7 @@ Agrega el tercer servicio al archivo:
 
 **Respuesta, antes de correr nada:** `depends_on` hace que Docker Compose arranque `pg-database` antes que `ingesta`. ¿Eso garantiza que Postgres ya acepta conexiones en el momento exacto en que el script de ingesta intenta conectarse? Anota tu intuición, la respuesta llega en clase antes de correr el comando.
 
-_(tu respuesta)_
+Orden de arranque no implica que Postgres ya acepte conexiones. La ingesta reintenta hasta que la base contesta.
 
 Corre:
 
@@ -113,7 +115,7 @@ Sigue los logs del contenedor `ingesta`: si Postgres todavía no está listo, re
 SELECT mes_origen, COUNT(*) FROM viajes_taxi GROUP BY mes_origen ORDER BY mes_origen;
 ```
 
-_(cuántas filas viste por mes)_
+Postgres cargó **300.000 filas** por cada mes, enero, febrero y marzo de 2023, **900.000** en total. pgAdmin respondió HTTP 200. Verifiqué la misma consulta de conteo desde `psql` en el contenedor.
 
 ## Durante el ConcepTest
 
@@ -121,15 +123,15 @@ Pregunta: si Terraform ya creó los tres contenedores y alguien detiene `pg-data
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+El enunciado está disponible pero las letras de las alternativas no se publicaron.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+Para un contenedor continuo con `must_run = true`, el plan debe reflejar la diferencia entre estado deseado y real. La ingesta que termina por diseño usa `must_run = false`.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+El contraste de votos se hace en clase.
 
 ## Paso 3: el mismo resultado con Terraform
 
@@ -259,9 +261,9 @@ terraform plan
 terraform apply
 ```
 
-Revisa `terraform plan` antes de confirmar el `apply`: ¿coincide con lo que esperabas crear? `docker compose down -v` borró el volumen de Compose, así que Terraform parte con un volumen nuevo y vacío, y su contenedor de ingesta vuelve a cargar los tres meses. Cuando termine (`docker logs -f ingesta`), verifica en pgAdmin (regístrala de nuevo si hace falta) que están los 900.000 viajes, esta vez en la infraestructura que levantó Terraform. Después corre `terraform plan` otra vez: con todo ya creado, ¿qué esperas que diga?
+Revisa `terraform plan` antes de confirmar el `apply`: ¿coincide con lo que esperabas crear? `docker compose down -v` borró el volumen de Compose, así que Terraform parte con un volumen nuevo y vacío, y su contenedor de ingesta vuelve a cargar los tres meses. Cuando termine (`docker logs -f curso-tf-ingesta`), verifica en pgAdmin (regístrala de nuevo si hace falta) que están los 900.000 viajes, esta vez en la infraestructura que levantó Terraform. Después corre `terraform plan` otra vez: con todo ya creado, ¿qué esperas que diga?
 
-_(qué mostró tu `terraform plan`, y qué verificaste en pgAdmin)_
+El plan inicial del [proyecto Terraform](terraform/main.tf) propuso 8 recursos: tres imágenes, tres contenedores, una red y un volumen. Tras aplicar, el mismo conteo de Postgres verificó 300.000 filas en cada mes y `terraform plan` respondió `No changes`. El sondeo a pgAdmin verificó el servicio HTTP. Los contenedores de demostración quedaron detenidos.
 
 Al final de la sesión, para no dejar contenedores corriendo:
 
@@ -275,4 +277,4 @@ Ya tienes la infraestructura de datos levantada y el pipeline de ingesta corrien
 
 Pregunta: ¿cómo te aseguras de que ese pipeline corra solo, todos los días, sin que alguien tenga que acordarse de correrlo a mano?
 
-_(tu respuesta)_
+Defino el horario en un orquestador, con registro de ejecuciones, reintentos y una forma de recuperar los períodos faltantes.

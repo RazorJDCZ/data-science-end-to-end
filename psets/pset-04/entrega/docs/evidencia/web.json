@@ -1,0 +1,13 @@
+{
+  "motor": "Microsoft Edge / Playwright",
+  "errores_javascript": [],
+  "acciones": [
+    "iniciar_sesion",
+    "seleccionar_L09",
+    "comparar_cupo",
+    "predecir",
+    "guia_movil",
+    "cerrar_sesion"
+  ],
+  "acceso_sin_sesion": 401
+}

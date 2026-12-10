@@ -31,7 +31,10 @@ def leer_viajes(ruta):
     viajes = pd.read_csv(ruta)
     viajes["semana"] = pd.to_datetime(viajes["fecha_hora_inicio"]).dt.to_period("W").dt.start_time.dt.strftime("%Y-%m-%d")
     viajes["error"] = (viajes["tarifa_cobrada"] - viajes["tarifa_estimada"]).abs()
-    viajes["pagan_20_mas"] = viajes["tarifa_cobrada"] > 1.2 * viajes["tarifa_estimada"]
+    # Comparar centavos evita clasificar por redondeo un aumento exacto del 20 %.
+    cobrada = (viajes["tarifa_cobrada"] * 100).round().astype(int)
+    estimada = (viajes["tarifa_estimada"] * 100).round().astype(int)
+    viajes["pagan_20_mas"] = 5 * cobrada > 6 * estimada
     return viajes
 
 
@@ -41,25 +44,23 @@ def resumen_semanal(viajes):
         viajes=("error", "size"),
         mae=("error", "mean"),
         pagan_20_mas=("pagan_20_mas", "mean"),
-    ).round(3)
+    )
 
 
 def con_ajuste(resumen):
     """Agrega a una copia la columna booleana "ajustar"."""
     resumen = resumen.copy()
-    # TODO 1: ajustar es True en las semanas cuyo MAE supera UMBRAL_AJUSTE.
-    resumen["ajustar"] = False
+    resumen["ajustar"] = resumen["mae"].gt(UMBRAL_AJUSTE)
     return resumen
 
 
 def con_retiro(resumen):
     """Agrega a una copia la columna booleana "retirar"."""
     resumen = resumen.copy()
-    # TODO 2: retirar es True cuando pagan_20_mas estuvo en UMBRAL_DANO o mas
-    # durante SEMANAS_SEGUIDAS semanas seguidas, contando la actual: el
-    # minimo de esas semanas (.rolling(SEMANAS_SEGUIDAS).min()) es mayor o
-    # igual al umbral solo si todas lo son.
-    resumen["retirar"] = resumen["pagan_20_mas"] >= UMBRAL_DANO
+    dano = resumen["pagan_20_mas"].rolling(SEMANAS_SEGUIDAS).min()
+    consecutivas = pd.to_datetime(resumen.index).to_series(index=resumen.index).diff().eq(pd.Timedelta(weeks=1))
+    periodo_completo = consecutivas.rolling(SEMANAS_SEGUIDAS - 1).sum().eq(SEMANAS_SEGUIDAS - 1)
+    resumen["retirar"] = dano.ge(UMBRAL_DANO) & periodo_completo
     return resumen
 
 
@@ -73,26 +74,24 @@ def zonas_a_revisar(viajes):
     por_zona = antes.groupby("zona_origen").agg(
         viajes=("error", "size"),
         pagan_20_mas=("pagan_20_mas", "mean"),
-    ).round(3)
+    )
     print(f"Antes del {INICIO_CAMBIO}, pagan mas de 20% sobre lo estimado: {total:.3f} del total")
-    # TODO 3: deja solo las zonas con al menos MINIMO_GRUPO viajes y con
-    # pagan_20_mas mayor que VECES_GRUPO * total.
-    return por_zona
+    revisar = por_zona["viajes"].ge(MINIMO_GRUPO) & por_zona["pagan_20_mas"].gt(VECES_GRUPO * total)
+    return por_zona.loc[revisar]
 
 
 def con_decision(resumen):
     """Agrega a una copia la columna "decision": "retirar", "ajustar" o
     "mantener"."""
     resumen = resumen.copy()
-    # TODO 4: retirar pesa mas que ajustar; si no hay ninguna de las dos,
-    # mantener. Dos np.where, uno dentro del otro.
-    resumen["decision"] = "mantener"
+    resumen["decision"] = np.where(resumen["retirar"], "retirar",
+                                   np.where(resumen["ajustar"], "ajustar", "mantener"))
     return resumen
 
 
 if __name__ == "__main__":
     viajes = leer_viajes("tarifas_noviembre.csv")
     resumen = con_decision(con_retiro(con_ajuste(resumen_semanal(viajes))))
-    print(resumen.to_string())
+    print(resumen.round(3).to_string())
     print()
-    print(zonas_a_revisar(viajes).to_string())
+    print(zonas_a_revisar(viajes).round(3).to_string())

@@ -115,7 +115,7 @@ Escribe qué error es más caro en tu proyecto (sobreestimar o subestimar, un fa
 
 Corresponde validación **temporal**, porque cada fila usa información de un día para predecir las emergencias de tres días después. Mezclar fechas al azar dejaría información de periodos futuros en entrenamiento y daría una evaluación demasiado fácil.
 
-El entregable está junto al pipeline en [`validacion_proyecto.ipynb`](../semana-09-sesion-02/plantilla-pipeline/validacion_proyecto.ipynb), y su tabla exportada es [`resultados_validacion_proyecto.csv`](../semana-09-sesion-02/plantilla-pipeline/resultados_validacion_proyecto.csv).
+El entregable está junto al pipeline en [`validacion_proyecto.ipynb`](../../psets/proyecto/modelado/validacion_proyecto.ipynb), y su tabla exportada es [`resultados_validacion_proyecto.csv`](../../psets/proyecto/modelado/resultados_validacion_proyecto.csv).
 
 **¿Cambió la conclusión entre el esquema al azar y el tuyo? Muestra los números.**
 

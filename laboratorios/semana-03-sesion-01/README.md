@@ -1,3 +1,5 @@
+# Juan Diego Cadena, 329220
+
 # Semana 3, Sesión 1: Contenedores para pipelines de proyectos
 
 > Objetivo de la sesión: empaquetar el entorno de trabajo de tu proyecto propio en una imagen de Docker reproducible, y explicar qué problema de "funciona en mi máquina" resuelve un contenedor.
@@ -18,17 +20,17 @@ A partir de la lectura previa:
 
 **Según el artículo, ¿qué diferencia hay entre una imagen de Docker y un contenedor?**
 
-_(tu respuesta)_
+Una imagen es una plantilla versionada con el sistema base, el código y las dependencias. El contenedor es una instancia de esa imagen que tiene procesos y una capa de escritura propia.
 
 **¿Qué captura Docker, además de las librerías de Python, que un `requirements.txt` por sí solo no captura?**
 
-_(tu respuesta)_
+También fija el sistema base, archivos, binarios, directorio de trabajo, variables y comando con que se ejecuta la aplicación.
 
 ## Pregunta de apertura
 
 ¿Por qué un notebook que corre perfecto en mi laptop podría fallar por completo en la tuya, aunque ambos tengan el mismo código?
 
-_(tu respuesta)_
+Pueden variar versiones, librerías del sistema y rutas del dataset aunque las celdas del notebook sean idénticas.
 
 ## Ejercicio 1: la imagen de un script con pandas y datos
 
@@ -42,37 +44,37 @@ docker run procesar-ventas
 
 **Respuesta 1, antes de ver la solución:** el Dockerfile fija `python:3.11-slim` y no solo `python`. ¿Qué cambiaría en un año si dijera solo `python`?
 
-_(tu respuesta)_
+La etiqueta flotante puede tomar otra versión de Python y otro entorno base. La etiqueta 3.11-slim fija la serie, aunque para una reproducción exacta podría usarse además un digest.
 
 **Respuesta 2 (TODO 1):** si cambias una línea de `procesar.py` y vuelves a construir, ¿qué pasos se repiten? ¿Cómo reordenarías las líneas para que `pip install` no se repita?
 
-_(tu respuesta)_
+Al cambiar el script, se invalida la capa que copia todo y cualquier capa posterior. Copio requirements primero, instalo y después copio los scripts.
 
 **Respuesta 3 (TODO 2):** `docker run procesar-ventas` termina sin imprimir nada y sin error. ¿Qué le falta a la imagen?
 
-_(tu respuesta)_
+Falta el CMD del programa. La solución deja por defecto `python procesar.py`.
 
 **Respuesta 4 (TODO 3, el comando de `docker run`):** con los TODO 1 y 2 resueltos, la imagen solo copia `procesar.py`. ¿Encuentra `datos/ventas.csv` al correr? Y si lo encontrara, ¿dónde quedaría `resumen_ventas.csv` cuando el contenedor termina?
 
-_(tu respuesta)_
+El CSV se entrega montando `datos/` en `/app/datos`. Sin volumen, cualquier salida de la capa escribible se queda en el contenedor y se pierde al eliminarlo.
 
 **Lo que confirmó la salida, TODO por TODO:**
 
-_(anota el Dockerfile final, el comando con `-v`, y lo que no esperabas)_
+El [Dockerfile final](starter/ejercicio1/Dockerfile) separa la instalación del código. Corrí `docker run --rm -v "$PWD/datos:/app/datos" curso-contenedores-03-ej1:local` y vi monitor 409,99, teclado 117,50 y mouse 33,50 en el CSV del host.
 
 ## Durante el ConcepTest
 
 **Tu voto, antes de discutir en pareja** (A, B, C o D):
 
-_(tu voto)_
+El enunciado y las alternativas no están en el material del repositorio.
 
 **Tu razonamiento:**
 
-_(tu respuesta)_
+Un bind mount permite que el contenedor lea entradas y escriba salidas del host. Copiar el script a la imagen hace que todos corran la misma versión.
 
 **Después de discutir en pareja, ¿cambiaste de voto? ¿Por qué?**
 
-_(tu respuesta)_
+El contraste de votos corresponde a la sesión en pareja.
 
 ## Ejercicio 2: la imagen de un resumen de clientes
 
@@ -89,15 +91,15 @@ bash comprobar.sh
 
 **Respuesta 1:** ¿qué comando usaste en el TODO 5? ¿Qué significa, entonces, que `CMD` sea el comando "por defecto"?
 
-_(tu respuesta)_
+`docker run --rm -v "$PWD/datos:/app/datos" curso-contenedores-03-ej2:local python contar_filas.py`. El segundo comando reemplazó el predeterminado y guardó 8 clientes. Las cinco comprobaciones pasaron.
 
 **Respuesta 2:** si borras `datos/clientes_por_ciudad.csv` de tu carpeta y corres la imagen otra vez sin `-v`, ¿qué pasa?
 
-_(tu respuesta)_
+Sin montar `datos/`, el script no encuentra la entrada en la imagen. El archivo del host se actualiza cuando vuelvo a montar esa carpeta.
 
 **Si terminas antes:** `contar_filas.py` no usa pandas. ¿Valdría la pena una imagen aparte para él, sin `pip install`? ¿Qué ganarías y qué perderías?
 
-_(tu respuesta)_
+Una imagen sin pandas sería más pequeña y rápida para contar filas. Mantener una sola facilita pruebas y actualizaciones cuando esta tarea se usa ocasionalmente.
 
 ## Ejercicio 3: el Dockerfile de tu propio proyecto
 
@@ -107,7 +109,7 @@ Usa el mismo patrón de los Ejercicios 1 y 2, aplicado al ambiente de tu proyect
 
 Lista las librerías externas que tu proyecto necesita (lo que normalmente instalarías con `pip install`). Si todavía no tienes un `requirements.txt`, créalo ahora con esa lista, en `psets/proyecto/`, al lado del Dockerfile. Fija la versión de cada librería (`pandas==2.2.2`, no solo `pandas`), como el `requirements.txt` de la raíz del repositorio: sin versión, la imagen que construyas en un mes puede traer una librería distinta de la que probaste hoy.
 
-_(tu lista de dependencias)_
+`pandas==2.2.2` para el CSV, `sqlalchemy==2.0.30` y `psycopg2-binary==2.9.9` para Postgres, y `duckdb==1.1.3` para la etapa de warehouse. [Dependencias del proyecto](../../psets/proyecto/requirements.txt).
 
 ### Paso 2: completa el Dockerfile (10 minutos)
 
@@ -122,7 +124,7 @@ docker run <con -v si tu proyecto usa datos> <nombre-de-tu-proyecto>
 
 Confirma que el resultado dentro del contenedor coincide con correr tu código directamente en tu máquina.
 
-_(qué verificaste, y si encontraste alguna diferencia)_
+Comparé la salida local del script con la copia que genera la imagen con el CSV montado. La comprobación usa SHA-256 de la muestra, así el resultado se puede contrastar byte a byte. [Ingesta del proyecto](../../psets/proyecto/ingesta/ingestar.py).
 
 ## Antes de la próxima sesión
 
@@ -130,4 +132,4 @@ Ya tienes tu proyecto empaquetado en una imagen reproducible.
 
 Pregunta: ¿qué pasa si necesitas provisionar el almacenamiento de datos donde ese contenedor va a leer y escribir, sin hacerlo a mano cada vez?
 
-_(tu respuesta)_
+Declaro la base, red y volumen en Compose o Terraform. La ingesta se conecta por nombre de servicio después de que la base anuncia que acepta conexiones.

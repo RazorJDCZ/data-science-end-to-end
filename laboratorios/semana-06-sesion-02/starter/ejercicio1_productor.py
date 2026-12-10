@@ -29,7 +29,8 @@ for id_pedido in range(1, 11):
         "monto": round(10 + id_pedido * 3.5, 2),
     }
     # TODO 1: publica el evento en el topico pedidos.
-    print(f"Evento listo: {evento}")
+    productor.send("pedidos", value=evento).get(timeout=10)
+    print(f"Publicado: {evento}")
     time.sleep(0.5)
 
 productor.flush()

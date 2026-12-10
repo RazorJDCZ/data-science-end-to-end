@@ -5,3 +5,10 @@
 # Los notebooks son JSON: mismo fin de linea en todas las maquinas, para que
 # un commit desde Windows no marque como cambiado el archivo completo.
 *.ipynb text eol=lf
+
+# Los PDF son binarios. Git conserva sus bytes en todos los sistemas.
+*.pdf binary
+
+# Prompts de la semana 10, con los finales de línea de sus CSV embebidos normalizados.
+/laboratorios/semana-10-sesion-02/starter/prompt_llm.txt text eol=lf
+/laboratorios/semana-10-sesion-02/proyecto/prompt_llm_proyecto.txt text eol=lf

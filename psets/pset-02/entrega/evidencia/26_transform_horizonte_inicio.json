@@ -1,0 +1,7 @@
+{
+  "id": "7FVUx3tihctCVEgEvxzUGg",
+  "flowId": "transform",
+  "state": "CREATED",
+  "startDate": "2026-10-03T23:07:24.754609189Z",
+  "change": "dim_fecha con horizonte dinamico"
+}
