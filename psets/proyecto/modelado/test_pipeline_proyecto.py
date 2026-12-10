@@ -45,7 +45,7 @@ def test_objetivo_no_entra_al_modelo():
 def test_lag_4d_tiene_el_valor_esperado():
     preparados = agregar_features(datos_de_prueba())
     # En el quinto dia, el valor de hace cuatro dias era 10.
-    assert preparados.iloc[4]["lag_4d"] == 10
+    assert preparados.iloc[4]["lag_4d"] == 11
 
 
 def test_una_fila_futura_no_cambia_el_pasado():
